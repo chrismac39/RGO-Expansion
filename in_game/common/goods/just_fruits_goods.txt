@@ -495,7 +495,7 @@ cassava = {
 	category = raw_material
 	color = goods_cassava
 	
-	food = 8
+	food = 5
 	default_market_price = 1
 	
 	location_potential = {
@@ -506,7 +506,6 @@ cassava = {
 			is_area_sea = no
 		}
 		NOR = {
-			climate = tropical
 			climate = arid
 			climate = cold_arid
 			climate = arctic
@@ -523,6 +522,12 @@ cassava = {
 
 	origin_in_new_world = yes
 custom_tags = { american_origin_goods new_world_goods }
+	climate_demand_modifier = {
+		tropical = 2
+		subtropical = 2
+		continental = 0.5
+		oceanic = 0.5
+	}
 	no_demand_if_no_market_availability = yes
 }
 
@@ -543,7 +548,6 @@ sweetpotato = {
 			is_area_sea = no
 		}
 		NOR = {
-			climate = tropical
 			climate = arid
 			climate = cold_arid
 			climate = arctic
@@ -569,7 +573,7 @@ taro = {
 	category = raw_material
 	color = goods_taro
 	
-	food = 8
+	food = 5
 	default_market_price = 1
 	
 	location_potential = {
@@ -580,7 +584,6 @@ taro = {
 			is_area_sea = no
 		}
 		NOR = {
-			climate = tropical
 			climate = arid
 			climate = cold_arid
 			climate = arctic
@@ -596,6 +599,12 @@ taro = {
 	}
 
 custom_tags = { asian_origin_goods old_world_goods }
+	climate_demand_modifier = {
+		tropical = 2
+		subtropical = 2
+		continental = 0.5
+		oceanic = 0.5
+	}
 	no_demand_if_no_market_availability = yes
 }
 

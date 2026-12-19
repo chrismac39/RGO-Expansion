@@ -169,6 +169,13 @@
     {
       "id": "cassava",
       "baseline": "potato",
+      "food": 5,
+      "climateDemandModifiers": {
+        "tropical": 2,
+        "subtropical": 2,
+        "continental": 0.5,
+        "oceanic": 0.5
+      },
       "customTags": ["american_origin_goods", "new_world_goods"],
       "rgb": [190, 155, 94],
       "demand": {
@@ -189,6 +196,13 @@
     {
       "id": "taro",
       "baseline": "potato",
+      "food": 5,
+      "climateDemandModifiers": {
+        "tropical": 2,
+        "subtropical": 2,
+        "continental": 0.5,
+        "oceanic": 0.5
+      },
       "customTags": ["asian_origin_goods", "old_world_goods"],
       "rgb": [137, 88, 135],
       "demand": {

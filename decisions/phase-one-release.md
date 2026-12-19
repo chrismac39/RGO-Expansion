@@ -144,9 +144,13 @@ category, and per-good colors:
 
 - The 15 fruit and orchard goods use Cheese's food, demand, and market-price
   baselines, with fruit-specific prices described below. The three tuber goods
-  use vanilla Potato's food output (8), market price (1), and population
-  demand baseline. All three are farming raw materials and require market
-  availability before generating pop demand.
+  use vanilla Potato's market price (1) and population-demand baseline.
+  Cassava and Taro have food output 5 to match Legumes; Sweet Potato retains
+  Potato's food output of 8. All three are farming raw materials and require
+  market availability before generating pop demand. Cassava and Taro have
+  climate-demand factors of 2 in tropical/subtropical and 0.5 in
+  continental/oceanic climates; Sweet Potato has no climate-demand modifier.
+  Their Potato-based location potential is adapted to allow tropical climates.
 - Food 4 and transport cost 1 for all 15 fruit and orchard goods, matching
   the Cheese transport baseline. All goods have explicit crop-specific
   default market prices: 1 for African Orchard, American

@@ -10,9 +10,12 @@ balancing remain unimplemented.
 
 The target timeframe is 1337–1836. Native cultivation at the 1337 start and
 later crop diffusion must be researched separately; modern cultivation alone
-does not establish a starting RGO. Until that work is complete, the goods use
-the vanilla potato food, price, and demand baseline without any starting
-location assignments.
+does not establish a starting RGO. The goods use Potato's price and population
+demand baseline. Cassava and Taro have food value 5 to match Legumes and
+stronger demand in tropical/subtropical climates; Sweet Potato retains
+Potato's food value 8 and has neutral demand across climates. All three remain
+eligible for tropical production despite using Potato as their baseline.
+No starting assignments are approved by this economic decision.
 
 ## Initial crop roster
 
@@ -24,8 +27,9 @@ location assignments.
 
 These are separate goods because they support different geographic and
 historical patterns, not because every botanical variety warrants its own RGO.
-The exact boundaries of related crops and their food output remain open design
-questions.
+The current game output sets Cassava and Taro to food value 5 and Sweet Potato
+to 8 as initial balance values; whether these values and the exact boundaries
+of related crops are final remains open for review.
 
 ## Location decisions
 

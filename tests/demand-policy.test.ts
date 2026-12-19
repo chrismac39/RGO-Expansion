@@ -69,6 +69,20 @@ const vanillaPotato = `potato = {
 \tcolor = goods_potato
 \tfood = 8
 \tdefault_market_price = 1
+\tlocation_potential = {
+\t\tNOT = {
+\t\t\tvegetation = desert
+\t\t}
+\t\tarea = {
+\t\t\tis_area_sea = no
+\t\t}
+\t\tNOR = {
+\t\t\tclimate = tropical
+\t\t\tclimate = arid
+\t\t\tclimate = cold_arid
+\t\t\tclimate = arctic
+\t\t}
+\t}
 \tdemand_add = {
 \t\tall = 0.001
 \t}
@@ -217,7 +231,7 @@ test("fruits use approved per-good prices with Cheese's other baseline values", 
   assert.ok(rendered.includes("climate_demand_modifier = {"));
 });
 
-test("tuber goods retain the vanilla potato food baseline without map assignments", async () => {
+test("tuber goods use crop-specific food with potato price and demand baselines", async () => {
   const tubers = (await loadGoods()).filter(
     (good) => good.baseline === "potato",
   );
@@ -232,17 +246,41 @@ test("tuber goods retain the vanilla potato food baseline without map assignment
     tubers.map((good) => good.id),
     ["cassava", "sweetpotato", "taro"],
   );
+  const expectedFood = new Map([
+    ["cassava", 5],
+    ["sweetpotato", 8],
+    ["taro", 5],
+  ]);
   for (const good of tubers) {
     const block = rendered.match(
       new RegExp(`^${good.id} = \\{([\\s\\S]*?)^\\}`, "m"),
     )?.[1];
     assert.ok(block, `Expected generated definition for ${good.id}`);
-    assert.match(block, /^\tfood = 8$/m);
+    assert.equal(good.food ?? 8, expectedFood.get(good.id));
+    assert.match(
+      block,
+      new RegExp(`^\\tfood = ${expectedFood.get(good.id)}$`, "m"),
+    );
     assert.match(block, /^\tdefault_market_price = 1$/m);
     assert.match(block, /\tdemand_add = \{\n\t\tall = 0\.001/);
     assert.match(block, /\tdemand_multiply = \{\n\t\tupper = 2/);
     assert.match(block, /no_demand_if_no_market_availability = yes/);
     assert.doesNotMatch(block, /^\ttransport_cost = /m);
+    const locationPotential =
+      block.match(/\tlocation_potential = \{([\s\S]*?)\n\t\}/)?.[1] ?? "";
+    assert.ok(locationPotential);
+    assert.doesNotMatch(locationPotential, /^\s*climate = tropical$/m);
+    for (const climate of ["arid", "cold_arid", "arctic"]) {
+      assert.match(locationPotential, new RegExp(`climate = ${climate}`));
+    }
+    if (good.id === "sweetpotato") {
+      assert.doesNotMatch(block, /climate_demand_modifier/);
+    } else {
+      assert.match(
+        block,
+        /climate_demand_modifier = \{\n\t\ttropical = 2\n\t\tsubtropical = 2\n\t\tcontinental = 0\.5\n\t\toceanic = 0\.5\n\t\}/,
+      );
+    }
   }
   assert.match(
     rendered,
@@ -680,5 +718,45 @@ test("goods config rejects incomplete or malformed age curves", () => {
         ],
       }),
     /ageModifiers must be null or contain six finite values/,
+  );
+});
+
+test("goods config rejects negative food overrides", () => {
+  assert.throws(
+    () =>
+      parseGoodsConfig({
+        version: 1,
+        goods: [
+          {
+            id: "sample",
+            baseline: "potato",
+            food: -1,
+            customTags: ["american_origin_goods"],
+            rgb: [1, 2, 3],
+            demand: { marketAvailability: true, ageModifiers: null },
+          },
+        ],
+      }),
+    /food must be a non-negative finite number/,
+  );
+});
+
+test("goods config rejects negative climate-demand factors", () => {
+  assert.throws(
+    () =>
+      parseGoodsConfig({
+        version: 1,
+        goods: [
+          {
+            id: "sample",
+            baseline: "potato",
+            climateDemandModifiers: { tropical: -0.5 },
+            customTags: ["american_origin_goods"],
+            rgb: [1, 2, 3],
+            demand: { marketAvailability: true, ageModifiers: null },
+          },
+        ],
+      }),
+    /climateDemandModifiers must use supported climates and non-negative finite factors/,
   );
 });

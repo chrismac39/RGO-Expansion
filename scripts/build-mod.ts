@@ -29,13 +29,21 @@ interface LocalConfig {
 interface PhaseOneGood {
   id: string;
   baseline: "cheese" | "potato";
+  food?: number;
   defaultMarketPrice?: number;
   transportCost?: number;
+  climateDemandModifiers?: Partial<Record<ClimateDemandClimate, number>>;
   rgb: [number, number, number];
   customTags: string[];
   marketAvailability: true;
   ageModifiers: AgeDemandCurve | null;
 }
+
+type ClimateDemandClimate =
+  | "continental"
+  | "oceanic"
+  | "subtropical"
+  | "tropical";
 
 interface CheeseBaseline {
   food: number;
@@ -313,7 +321,7 @@ export function parseLocationRgoSetters(contents: string): Map<string, string> {
   return setters;
 }
 
-async function readJustGoodsStartupRgoAssignments(
+export async function readJustGoodsStartupRgoAssignments(
   justGoodsCommonDirectory: string,
 ): Promise<Map<string, string>> {
   const assignments = new Map<string, string>();
@@ -760,7 +768,7 @@ function replaceTopLevelScalar(
   const matches = [...contents.matchAll(pattern)];
   if (matches.length !== 1) {
     throw new Error(
-      `Expected one top-level ${key} value in the vanilla fruit definition`,
+      `Expected one top-level ${key} value in the source good definition`,
     );
   }
   return contents.replace(pattern, (_line, indentation: string) =>
@@ -777,7 +785,7 @@ function replaceTopLevelBlock(
   const match = pattern.exec(contents);
   if (!match || match.index === undefined) {
     throw new Error(
-      `Expected a top-level ${key} block in the vanilla fruit definition`,
+      `Expected a top-level ${key} block in the source good definition`,
     );
   }
   const block = extractTopLevelBlock(contents, key);
@@ -882,10 +890,37 @@ function transformVanillaPotatoBlock(
       `Could not safely specialize the vanilla potato definition for ${good.id}`,
     );
   }
+  if (good.food !== undefined) {
+    transformed = replaceTopLevelScalar(transformed, "food", good.food);
+  }
   transformed = replaceTopLevelBlock(
     transformed,
     "custom_tags",
     `custom_tags = { ${good.customTags.join(" ")} }`,
+  );
+
+  const locationPotential = extractTopLevelBlock(
+    transformed,
+    "location_potential",
+  );
+  let tropicalExclusionsRemoved = 0;
+  const locationPotentialWithoutTropicalExclusion =
+    locationPotential.replace(
+      /^[ \t]*climate[ \t]*=[ \t]*tropical[ \t]*\r?\n?/gm,
+      () => {
+        tropicalExclusionsRemoved += 1;
+        return "";
+      },
+    );
+  if (tropicalExclusionsRemoved !== 1) {
+    throw new Error(
+      `Expected one tropical location exclusion in the vanilla potato definition for ${good.id}`,
+    );
+  }
+  transformed = replaceTopLevelBlock(
+    transformed,
+    "location_potential",
+    locationPotentialWithoutTropicalExclusion,
   );
 
   const originPattern = /^[ \t]*origin_in_new_world[ \t]*=[ \t]*yes[ \t]*\r?\n?/gm;
@@ -901,7 +936,14 @@ function transformVanillaPotatoBlock(
   }
   const definition = transformed.trimEnd();
   const definitionWithoutClosingBrace = definition.slice(0, -1).trimEnd();
-  return `${definitionWithoutClosingBrace}\n\tno_demand_if_no_market_availability = yes\n}\n`;
+  const climateDemandModifier = good.climateDemandModifiers
+    ? `\n\tclimate_demand_modifier = {\n${Object.entries(
+        good.climateDemandModifiers,
+      )
+        .map(([climate, factor]) => `\t\t${climate} = ${factor}`)
+        .join("\n")}\n\t}`
+    : "";
+  return `${definitionWithoutClosingBrace}${climateDemandModifier}\n\tno_demand_if_no_market_availability = yes\n}\n`;
 }
 
 export function parseGoodsConfig(value: unknown): PhaseOneGood[] {
@@ -957,6 +999,15 @@ export function parseGoodsConfig(value: unknown): PhaseOneGood[] {
         `Phase 1 good ${id} defaultMarketPrice must be a positive finite number`,
       );
     }
+    const food = good.food;
+    if (
+      food !== undefined &&
+      (typeof food !== "number" || !Number.isFinite(food) || food < 0)
+    ) {
+      throw new Error(
+        `Phase 1 good ${id} food must be a non-negative finite number`,
+      );
+    }
     const transportCost = good.transportCost;
     if (
       transportCost !== undefined &&
@@ -968,11 +1019,53 @@ export function parseGoodsConfig(value: unknown): PhaseOneGood[] {
         `Phase 1 good ${id} transportCost must be a positive finite number`,
       );
     }
+    let climateDemandModifiers:
+      | PhaseOneGood["climateDemandModifiers"]
+      | undefined;
+    if (good.climateDemandModifiers !== undefined) {
+      if (baseline !== "potato") {
+        throw new Error(
+          `Phase 1 good ${id} climateDemandModifiers require the potato baseline`,
+        );
+      }
+      const modifiers = requireRecord(
+        good.climateDemandModifiers,
+        `Phase 1 good ${id} climateDemandModifiers`,
+      );
+      const entries = Object.entries(modifiers);
+      if (entries.length === 0) {
+        throw new Error(
+          `Phase 1 good ${id} climateDemandModifiers must not be empty`,
+        );
+      }
+      const parsedModifiers: Partial<
+        Record<ClimateDemandClimate, number>
+      > = {};
+      for (const [climate, factor] of entries) {
+        if (
+          (climate !== "continental" &&
+            climate !== "oceanic" &&
+            climate !== "subtropical" &&
+            climate !== "tropical") ||
+          typeof factor !== "number" ||
+          !Number.isFinite(factor) ||
+          factor < 0
+        ) {
+          throw new Error(
+            `Phase 1 good ${id} climateDemandModifiers must use supported climates and non-negative finite factors`,
+          );
+        }
+        parsedModifiers[climate] = factor;
+      }
+      climateDemandModifiers = parsedModifiers;
+    }
     return {
       id,
       baseline,
+      food,
       defaultMarketPrice,
       transportCost,
+      climateDemandModifiers,
       rgb: good.rgb,
       customTags: good.customTags,
       marketAvailability: demand.marketAvailability,
