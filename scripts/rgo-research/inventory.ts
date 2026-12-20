@@ -203,7 +203,12 @@ export function parseTuberReviewLocations(markdown: string): LocationInput[] {
   if (headingIndex < 0) {
     throw new Error(`Could not find the tuber location inventory section: ${heading}`);
   }
-  const section = markdown.slice(headingIndex + heading.length);
+  const sectionStart = headingIndex + heading.length;
+  const nextSectionIndex = markdown.indexOf("\n## ", sectionStart);
+  const section = markdown.slice(
+    sectionStart,
+    nextSectionIndex < 0 ? undefined : nextSectionIndex,
+  );
   const regionPattern = /^### (.+?) \(`([^`]+)`\)\s+(?:[–—-]|\?)\s+\d+ locations$/;
   const expectedHeaders = [
     "Location",
@@ -214,6 +219,7 @@ export function parseTuberReviewLocations(markdown: string): LocationInput[] {
     "Vanilla RGO",
     "Global Historical RGO",
     "Just Goods startup",
+    "RGO Expansion assignment",
     "Effective start",
     "Proposed RGO",
     "Review notes",
@@ -249,6 +255,11 @@ export function parseTuberReviewLocations(markdown: string): LocationInput[] {
     if (!currentRegion) {
       throw new Error(`Tuber review row at line ${lineIndex + 1} has no region heading`);
     }
+    if (uncodeCell(cells[9]) !== "legumes") {
+      throw new Error(
+        `Tuber review row at line ${lineIndex + 1} is not an effective Legumes location`,
+      );
+    }
 
     const location = parseReviewLabel(cells[0], "location", "Tuber");
     const province = parseReviewLabel(cells[1], "province", "Tuber");
@@ -263,6 +274,8 @@ export function parseTuberReviewLocations(markdown: string): LocationInput[] {
       `Vanilla RGO: ${uncodeCell(cells[5])}`,
       `Historical RGOs - Global RGO: ${uncodeCell(cells[6])}`,
       `Just Goods startup override: ${uncodeCell(cells[7])}`,
+      `RGO Expansion assignment: ${uncodeCell(cells[8])}`,
+      `Effective start RGO: ${uncodeCell(cells[9])}`,
       "Research historically appropriate tuber cultivation; distinguish pre-1337 cultivation from later diffusion.",
     ].join("; ");
     locations.push({

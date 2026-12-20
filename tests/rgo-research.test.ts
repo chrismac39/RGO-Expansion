@@ -108,30 +108,30 @@ test("Just Fruits inventory parser reads all 769 unique fruit locations", async 
   assert.ok(locations[0].context.includes("EU5 start date: 1337"));
 });
 
-test("tuber inventory parser reads all eleven provisional locations", async () => {
+test("tuber inventory parser reads all scoped effective Legume locations", async () => {
   const markdown = await readFile(
     path.join(rootDirectory, "decisions", "tuber-location-review.md"),
     "utf8",
   );
   const locations = parseTuberReviewLocations(markdown);
-  assert.deepEqual(
-    locations.map((location) => location.id),
-    [
-      "biobio",
-      "sachchaa_mukku",
-      "lages",
-      "parnagua",
-      "biak",
-      "ghari",
-      "beqa_lagoon",
-      "maiana_atoll",
-      "uvea_atoll",
-      "savaii",
-      "vauvau",
-    ],
+  assert.equal(locations.length, 178);
+  assert.equal(new Set(locations.map((location) => location.id)).size, 178);
+  assert.equal(new Set(locations.map((location) => location.eu5RegionId)).size, 17);
+  assert.equal(
+    locations.filter((location) => location.eu5RegionId === "brazil_region").length,
+    45,
   );
   assert.ok(locations.every((location) => location.englishName.length > 0));
-  assert.ok(locations.every((location) => location.context.includes("pre-1337")));
+  assert.ok(
+    locations.every((location) =>
+      location.context.includes("Effective start RGO: legumes"),
+    ),
+  );
+  assert.ok(
+    locations.every((location) =>
+      location.context.includes("RGO Expansion assignment:"),
+    ),
+  );
 });
 
 test("refreshed review decisions cover 759 Just Fruits assignments", async () => {

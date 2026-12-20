@@ -4,9 +4,10 @@
 
 The RGO Expansion tuber roster covers crops whose edible yield is primarily
 harvested from underground storage organs: cassava, taro, and sweet potato.
-Their raw-material goods and shared demand/modifier support are implemented.
-Location assignments, climate potentials, crop diffusion, and economic
-balancing remain unimplemented.
+Their raw-material goods, shared demand/modifier support, and initial
+climate-demand and tropical-production rules are implemented. Starting
+location assignments, crop diffusion, and final economic balancing remain
+unapproved.
 
 The target timeframe is 1337–1836. Native cultivation at the 1337 start and
 later crop diffusion must be researched separately; modern cultivation alone
@@ -33,23 +34,19 @@ of related crops are final remains open for review.
 
 ## Location decisions
 
-The location review contains four provisional Cassava suggestions (Biobio,
-Sachchaa Mukku, Lages, and Parnagua), including two carried over from Just
-Fruits, and seven provisional Taro suggestions from Melanesia and Polynesia
-(Biak, Ghari, Beqa Lagoon, Maiana Atoll, Uvea Atoll, Savaii, and Vauvau). They
-are leads for review, not approved assignments. A complete candidate inventory
-and decisions for all three crops remain to be developed.
+The current [tuber location review](../decisions/tuber-location-review.md)
+lists every effective-start `legumes` location in the user's 21 selected
+regions after vanilla, Historical RGOs - Global, Just Goods startup setters,
+and existing RGO Expansion assignments are applied. It contains 178
+candidates across 17 regions, including 45 in Brazil. Caribbean, Southern
+Africa, Zimbabwe, and Micronesia have no effective Legumes locations in this
+stack. The candidate
+list is exhaustive for that filter, not an assignment decision.
 
-For the New World review, use existing `legumes` RGOs across most of Central
-and South America as priority candidates for replacement with cassava or sweet
-potato. This is a regional design direction rather than an automatic mapping:
-choose between the two crops from start-date and location-specific evidence,
-and retain legumes where the evidence supports them.
-
-For the Old World taro review, prioritize locations with a `tropical` or
-`subtropical` climate whose effective-start RGO is `legumes`. Treat these as
-strong candidates for taro replacement, not automatic assignments; review
-location-specific and start-date evidence, and retain legumes where the
+Review candidates individually for the 1337 start date and crop-specific
+evidence. The previous provisional Cassava and Taro leads and the ten-location
+preview remain separate; do not treat them as confirmed replacements or infer
+a crop assignment from a region or climate alone. Retain Legumes where the
 evidence supports them.
 
 For each location, distinguish pre-1337 cultivation from later diffusion,

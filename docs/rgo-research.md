@@ -113,6 +113,11 @@ repository root. To resolve the provisional tuber review, pass
 `--input locations.json` to `resolve`; provide an array of objects with stable
 `id`, `englishName`, and `context` strings.
 
+The current tuber review inventory contains the 178 effective-start Legumes
+locations in the user's 21 selected regions, including 45 in Brazil. Its RGO
+layers are shown explicitly; the ten provisional tuber preview handoffs are
+excluded, and candidate rows do not approve assignments.
+
 ## Candidate goods and preference
 
 Selectable candidates are only:
