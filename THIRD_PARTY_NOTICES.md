@@ -4,6 +4,14 @@ The project owner confirmed that the artwork migrated into this repository is
 original or cleared for public redistribution. No upstream mod snapshots or
 the shared RGO Harmony compatibility map are included.
 
+The generated Lancaster compatibility event is derived from EU5 1.4.10,
+`in_game/events/DHE/flavor_ENG.txt` (event `flavor_eng.155`). It changes the
+market-production check from vanilla `fruit` to the approved RGO Expansion
+fruit and orchard goods; the vanilla source file is not bundled. The Phase 1
+release record reports redistribution permission from Paradox Development.
+Retain the written permission with release records and verify it is available
+before publishing this generated override.
+
 The planned playset requires these separate Workshop items; their source
 files are not included in this repository:
 

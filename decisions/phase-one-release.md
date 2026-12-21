@@ -1,29 +1,33 @@
 # Phase 1 release decisions
 
-Phase 1 implementation is complete. The RGO-placement overlay adds the custom
-raw goods used by the approved fruit review and assigns them at game start.
+Phase 1 implements the approved fruit and orchard assignments and 80 reviewed
+tuber placements. The RGO-placement overlay now emits 1,041 starting RGO
+assignments.
 The in-game playtest exposed a Qalyub startup-order collision: Just Goods'
 Limestone setter ran after RGO Expansion's Citrus assignment. The generated
 package now reapplies every fruit and orchard assignment that conflicts with an
 installed Just Goods startup setter through the post-lobby hook. A fresh
-campaign confirmed the correction: Qalyub shows Limestone on the
+campaign confirmed the fruit correction: Qalyub shows Limestone on the
 country-selection screen, then switches to Citrus after the campaign starts.
-Buildings, production methods, wineries, and broader economic balancing
-remain out of scope.
+The new tuber placements still need a fresh-campaign playtest. Buildings,
+production methods, wineries, and broader economic balancing remain out of
+scope.
 
 ## Approved locations
 
 The reviewed source of assignments is the [refreshed EU5 1.4.10 inventory](./fruit-location-review-1.4.10.md),
 built from EU5 1.4.10, Historical RGOs - Global 1.4, and Just Goods 1.1.0.
 The inventory has 769 effective vanilla-fruit locations and 760 populated
-proposals. RGO Expansion's fruit and orchard assignment set contains 961 assignments: 759
-reviewed assignments, 18 additional location overrides, and 184 effective
-Wine-to-Grapes conversions:
+proposals. RGO Expansion's fruit and orchard assignment set contains 961
+assignments: 759 reviewed assignments, 18 additional location overrides, and
+184 effective Wine-to-Grapes conversions. The tuber inventory contains 216
+candidates: 80 reviewed placements are implemented (38 Cassava, 34 Taro, and
+eight Sweet Potato), 98 locations retain Legumes, and 38 blank proposals remain
+unassigned. The ten early provisional handoffs remain outside this approved set:
 
-- The nine rows without a fruit proposal and Fifinda's taro proposal remain
-  unassigned pending the incomplete tuber location review. Tuber goods are
-  included in RGO Expansion, but this release makes no tuber starting
-  assignments.
+- The nine rows without a fruit proposal and Fifinda's provisional taro
+  proposal remain unassigned; they are not among the 80 reviewed tuber
+  placements.
 - All other populated proposals are implemented by RGO Expansion's fruit and
   orchard system.
 - Maiana Atoll remains coconut under the approved fruit and orchard review.
@@ -81,11 +85,12 @@ Wine-to-Grapes conversions:
   at game start. Each receives an RGO Expansion modifier granting +25% local
   Citrus output and +25% local Xeric (`mediterranean_orchard`) output.
 
-The handoff list, map-review overrides, and overlay counts are recorded in
+The handoff list, map-review overrides, assignment counts, and tuber inventory
+source are recorded in
 [`phase-one-rgo-decisions.json`](../config/phase-one-rgo-decisions.json).
-The ten locations set aside during early tuber planning remain at their effective
-vanilla or upstream RGO until a complete tuber location review approves
-assignments. RGO Expansion is a single mod; there is no separate tuber
+The ten locations set aside during early tuber planning remain at their
+effective vanilla or upstream RGO; none is part of the reviewed Phase 1
+assignment set. RGO Expansion is a single mod; there is no separate tuber
 dependency or load-order requirement.
 The optional `build:mod:tuber-preview` package is a local visual-review build
 only; its provisional handoffs are not approved release assignments.
@@ -101,8 +106,7 @@ The release assigns these 15 fruit and orchard goods:
 
 The same mod also defines three tuber goods: `cassava`, `taro`, and
 `sweetpotato`. Their raw-material, demand, modifier, icon, and localization
-support is included, but they receive no location assignments until the tuber
-review is complete.
+support is included, with the 80 reviewed locations assigned in Phase 1.
 
 ## English display names
 
@@ -236,14 +240,15 @@ playtest assumptions, not a balance decision.
 Build the single mod with `npm run build:mod`; the validated output is
 written to `dist/rgo_expansion`. Copy that folder into the EU5 local mod directory
 and enable it after Historical RGOs - Global and Just Goods (including Just
-Goods' dependencies). Its start callback applies 961 assignments: 759
-reviewed locations, 18 additional map-review locations, and 184
-Wine-to-Grapes conversions. It also replaces the three Nile Delta Fruit
-modifiers with Citrus and Xeric bonuses. Start a fresh campaign to exercise
-the callbacks; the country-selection screen may show upstream Limestone at
-Qalyub, which should switch to Citrus after the campaign starts. Existing
-saves will not receive the initial assignments.
+Goods' dependencies). Its start callback applies 1,041 assignments: 759
+reviewed fruit locations, 18 additional map-review locations, 184
+Wine-to-Grapes conversions, and 80 reviewed tuber placements. It also replaces
+the three Nile Delta Fruit modifiers with Citrus and Xeric bonuses. Start a
+fresh campaign to exercise the callbacks; the country-selection screen may show
+upstream Limestone at Qalyub, which should switch to Citrus after the campaign
+starts. Existing saves will not receive the initial assignments. Verify the
+tuber placements in a fresh campaign before publishing.
 
-RGO Expansion contains both fruit and tuber goods. No tuber starting RGO
-assignments are emitted until location review is complete. No Workshop
-publishing is performed by build or validation.
+RGO Expansion contains both fruit and tuber goods. Only reviewed tuber
+placements are emitted; blank proposals and provisional handoffs are not
+assignments. No Workshop publishing is performed by build or validation.

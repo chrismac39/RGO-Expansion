@@ -1,8 +1,10 @@
 {
-  "version": 2,
+  "version": 3,
   "sourceInventory": "decisions/fruit-location-review-1.4.10.md",
+  "tuberSourceInventory": "decisions/tuber-location-review.md",
   "approvedProposalCount": 760,
   "assignmentCount": 961,
+  "approvedTuberAssignmentCount": 80,
   "tuberHandoffs": [
     {
       "locationId": "biobio",

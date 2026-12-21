@@ -674,16 +674,118 @@ just_fruits_assign_banana = {
 }
 
 just_fruits_assign_cassava = {
-	location:biobio = {
+	location:bojaya = {
 		change_raw_material = goods:cassava
 	}
-	location:sachchaa_mukku = {
+	location:curumanao = {
 		change_raw_material = goods:cassava
 	}
-	location:lages = {
+	location:norosi = {
 		change_raw_material = goods:cassava
 	}
-	location:parnagua = {
+	location:agaes = {
+		change_raw_material = goods:cassava
+	}
+	location:paikoneka = {
+		change_raw_material = goods:cassava
+	}
+	location:taragui = {
+		change_raw_material = goods:cassava
+	}
+	location:yguazu = {
+		change_raw_material = goods:cassava
+	}
+	location:aikana = {
+		change_raw_material = goods:cassava
+	}
+	location:akwe = {
+		change_raw_material = goods:cassava
+	}
+	location:apyawa = {
+		change_raw_material = goods:cassava
+	}
+	location:araripocone = {
+		change_raw_material = goods:cassava
+	}
+	location:ava_canoeiro = {
+		change_raw_material = goods:cassava
+	}
+	location:bororos = {
+		change_raw_material = goods:cassava
+	}
+	location:buriti = {
+		change_raw_material = goods:cassava
+	}
+	location:caiapo = {
+		change_raw_material = goods:cassava
+	}
+	location:cataguases = {
+		change_raw_material = goods:cassava
+	}
+	location:guaja = {
+		change_raw_material = goods:cassava
+	}
+	location:guiratinga = {
+		change_raw_material = goods:cassava
+	}
+	location:gurgueia = {
+		change_raw_material = goods:cassava
+	}
+	location:itakangapyra = {
+		change_raw_material = goods:cassava
+	}
+	location:jiparana = {
+		change_raw_material = goods:cassava
+	}
+	location:kajkwakratxi = {
+		change_raw_material = goods:cassava
+	}
+	location:krenye = {
+		change_raw_material = goods:cassava
+	}
+	location:kukuro_kalapalo = {
+		change_raw_material = goods:cassava
+	}
+	location:mage = {
+		change_raw_material = goods:cassava
+	}
+	location:marajoara = {
+		change_raw_material = goods:cassava
+	}
+	location:marmainde = {
+		change_raw_material = goods:cassava
+	}
+	location:movima = {
+		change_raw_material = goods:cassava
+	}
+	location:nanuque = {
+		change_raw_material = goods:cassava
+	}
+	location:parecis = {
+		change_raw_material = goods:cassava
+	}
+	location:piripucu = {
+		change_raw_material = goods:cassava
+	}
+	location:porekry = {
+		change_raw_material = goods:cassava
+	}
+	location:pyti = {
+		change_raw_material = goods:cassava
+	}
+	location:sorocaba = {
+		change_raw_material = goods:cassava
+	}
+	location:taquarucu = {
+		change_raw_material = goods:cassava
+	}
+	location:towa_panka = {
+		change_raw_material = goods:cassava
+	}
+	location:olanchito = {
+		change_raw_material = goods:cassava
+	}
+	location:xicallanco = {
 		change_raw_material = goods:cassava
 	}
 }
@@ -2920,6 +3022,33 @@ just_fruits_assign_sugar = {
 	}
 }
 
+just_fruits_assign_sweetpotato = {
+	location:chao = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:ica = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:camacota = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:marataiama = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:nandu = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:labcah = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:tamaki = {
+		change_raw_material = goods:sweetpotato
+	}
+	location:whakatane = {
+		change_raw_material = goods:sweetpotato
+	}
+}
+
 just_fruits_assign_tamarind = {
 	location:sarangani = {
 		change_raw_material = goods:tamarind
@@ -2951,22 +3080,106 @@ just_fruits_assign_tamarind = {
 }
 
 just_fruits_assign_taro = {
-	location:biak = {
+	location:eket = {
 		change_raw_material = goods:taro
 	}
-	location:ghari = {
+	location:ikom = {
 		change_raw_material = goods:taro
 	}
-	location:uvea_atoll = {
+	location:ngambe = {
 		change_raw_material = goods:taro
 	}
-	location:savaii = {
+	location:bafoussam = {
 		change_raw_material = goods:taro
 	}
-	location:vauvau = {
+	location:banyo = {
 		change_raw_material = goods:taro
 	}
-	location:fifinda = {
+	location:ikongo_boa = {
+		change_raw_material = goods:taro
+	}
+	location:songye_kongo = {
+		change_raw_material = goods:taro
+	}
+	location:ngazidja = {
+		change_raw_material = goods:taro
+	}
+	location:baram = {
+		change_raw_material = goods:taro
+	}
+	location:gori_gori = {
+		change_raw_material = goods:taro
+	}
+	location:hulu_kinabatangan = {
+		change_raw_material = goods:taro
+	}
+	location:mahakam = {
+		change_raw_material = goods:taro
+	}
+	location:managalang = {
+		change_raw_material = goods:taro
+	}
+	location:musi = {
+		change_raw_material = goods:taro
+	}
+	location:rungan = {
+		change_raw_material = goods:taro
+	}
+	location:silae = {
+		change_raw_material = goods:taro
+	}
+	location:sintang = {
+		change_raw_material = goods:taro
+	}
+	location:solimandungan = {
+		change_raw_material = goods:taro
+	}
+	location:taubonto = {
+		change_raw_material = goods:taro
+	}
+	location:moloka_i = {
+		change_raw_material = goods:taro
+	}
+	location:arandai = {
+		change_raw_material = goods:taro
+	}
+	location:barem = {
+		change_raw_material = goods:taro
+	}
+	location:boiken = {
+		change_raw_material = goods:taro
+	}
+	location:kate = {
+		change_raw_material = goods:taro
+	}
+	location:kubuna = {
+		change_raw_material = goods:taro
+	}
+	location:manubara = {
+		change_raw_material = goods:taro
+	}
+	location:maybrat = {
+		change_raw_material = goods:taro
+	}
+	location:namau = {
+		change_raw_material = goods:taro
+	}
+	location:numee = {
+		change_raw_material = goods:taro
+	}
+	location:roon = {
+		change_raw_material = goods:taro
+	}
+	location:sakao = {
+		change_raw_material = goods:taro
+	}
+	location:tiri = {
+		change_raw_material = goods:taro
+	}
+	location:wipi = {
+		change_raw_material = goods:taro
+	}
+	location:xaracuu = {
 		change_raw_material = goods:taro
 	}
 }

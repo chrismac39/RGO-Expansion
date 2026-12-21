@@ -1,14 +1,14 @@
 # Tuber location review
 
-This inventory lists every location whose effective starting RGO is `legumes` within the user-selected regions, after the vanilla map, the Historical RGOs - Global full template replacement, Just Goods startup setters, and RGO Expansion's existing assignments. The ten provisional tuber preview handoffs are excluded from this baseline. Every row is a candidate for historical review only; the blank proposal column is not an approved tuber assignment.
+This inventory records every location whose effective starting RGO was `legumes` within the user-selected regions, after the vanilla map, the Historical RGOs - Global full template replacement, Just Goods startup setters, and the 961 existing RGO Expansion assignments. The ten provisional tuber preview handoffs are excluded from this baseline. Eighty reviewed tuber placements are implemented for Phase 1; rows retaining Legumes require no assignment, and blank proposals remain unassigned.
 
-The Andes, Colombia, Chaco, Brazil, Central America, Mesoamerica, Guinea, Central Africa, Sahel, Kongo, Great Lakes, Swahili Coast, Indonesia, Polynesia, Melanesia, Australia, and New Zealand reviews are complete. Across these regions, retain Legumes at 98 locations, assign Sweet Potato to eight locations, Cassava to 38 locations, and Taro to 34 locations. These recorded choices are review decisions; they are not yet implemented as starting-map assignments.
+The Andes, Colombia, Chaco, Brazil, Central America, Mesoamerica, Guinea, Central Africa, Sahel, Kongo, Great Lakes, Swahili Coast, Indonesia, Polynesia, Melanesia, Australia, and New Zealand reviews are complete. Across these reviewed regions, Legumes remain at 98 locations; eight locations receive Sweet Potato, 38 receive Cassava, and 34 receive Taro. These 80 tuber placements are implemented as Phase 1 starting-map assignments. Indochina, South China, and Bengal have been added to the inventory and their 38 candidates remain unreviewed and unchanged.
 
 Sources: installed EU5 1.4.10, Historical RGOs - Global 1.4, Just Goods 1.1.0, and the current RGO Expansion assignment set. The stack contains 20929 vanilla and 20931 Global raw-material entries, 1197 Just Goods startup setters, and 961 RGO Expansion assignments.
 
 `none` means the layer has no explicit assignment for that location. English location names are used where available; otherwise a readable name is derived from the location ID, which remains authoritative.
 
-The selected regions are the complete review scope: Andes, Colombia, Chaco, Brazil, Central America, Caribbean, Mesoamerica, Guinea, Central Africa, Sahel, Kongo, Southern Africa, Great Lakes, Swahili Coast, Zimbabwe, Micronesia, Indonesia, Polynesia, Melanesia, Australia, and New Zealand. Locations outside these regions are not included in this pass.
+The selected regions are the complete review scope: Andes, Colombia, Chaco, Brazil, Central America, Caribbean, Mesoamerica, Guinea, Bengal, Central Africa, Sahel, Kongo, Southern Africa, Great Lakes, Swahili Coast, Zimbabwe, Micronesia, Indochina, South China, Indonesia, Polynesia, Melanesia, Australia, and New Zealand. Locations outside these regions are not included in this pass.
 
 ## Location inventory
 
@@ -202,6 +202,59 @@ No effective Legumes assignments in this region after the selected stack.
 ### Micronesia (`micronesia_region`) - 0 locations
 
 No effective Legumes assignments in this region after the selected stack.
+
+### Bengal (`bengal_region`) - 4 locations
+
+| Location | Province | Area | Climate | Vegetation | Vanilla RGO | Global Historical RGO | Just Goods startup | RGO Expansion assignment | Effective start | Proposed RGO | Review notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baud (`baud`) | Orissa Garjat (`orissa_garjats`) | Orissa (`orissa_area`) | `tropical` | `jungle` | `elephants` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Gomsi (`gomsi`) | Sadiya (`sadiya_province`) | Monyul (`monyul_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Monghyr (`monghyr`) | Bhagalpur (`bhagalpur_province`) | Mithila and Magadh (`mithila_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Patna (`patna`) | Patna (`patna_province`) | Mithila and Magadh (`mithila_area`) | `subtropical` | `farmland` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+
+### Indochina (`indochina_region`) - 17 locations
+
+| Location | Province | Area | Climate | Vegetation | Vanilla RGO | Global Historical RGO | Just Goods startup | RGO Expansion assignment | Effective start | Proposed RGO | Review notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ban Khon (`ban_khon`) | Vientiane (`vientiane_province`) | Khorat Plateau (`khorat_plateau_area`) | `tropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Ban Luang Cheng (`ban_luang_cheng`) | Muang Sua (`muang_sua_province`) | Northern Tai Highland (`northern_tai_highland_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Chom Khau Maneerat (`chom_khao_maneerat`) | Muang Sing (`muang_sing_province`) | Northern Tai Highland (`northern_tai_highland_area`) | `subtropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Kale (`kale`) | Kale (`kale_province`) | Irrawady (`irrawady_area`) | `tropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Kham Muang (`kham_muang`) | Roi Et (`roi_et_province`) | Khorat Plateau (`khorat_plateau_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Lamphun (`lamphun`) | Chiang Mai (`chiang_mai_province`) | Northern Tai Highland (`northern_tai_highland_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Longvek (`longvek`) | Battambang (`battambang_province`) | Lower Mekong (`lower_mekong_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Mancha Khiri (`mancha_khiri`) | Chaiyaphum (`chaiyaphum_province`) | Khorat Plateau (`khorat_plateau_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Muang Sam Tai (`muang_sam_tai`) | Diễn Châu (`dien_chau_province`) | Red River Delta (`red_river_delta_area`) | `subtropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Mueng Rat (`mueng_rat`) | Sri Thep (`sri_thep_province`) | Chao Phraya (`chao_phraya_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Nakhon Thai (`nakhon_thai`) | Sukhothai (`sukhothai_province`) | Chao Phraya (`chao_phraya_area`) | `tropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Nam Thing (`nam_thing`) | Hsenwi (`hsenwi_province`) | Shan Highland (`shan_highland_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Ta Shwe Htan (`ta_shwe_htan`) | Hsenwi (`hsenwi_province`) | Shan Highland (`shan_highland_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Taunggyi (`taunggyi`) | Mongpai (`mongpai_province`) | Shan Highland (`shan_highland_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Taungoo (`taungoo`) | Taungoo (`taungoo_province`) | Irrawady (`irrawady_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| That Phanom (`that_phanom`) | Muang Nakhon (`muang_nakhon_province`) | Khorat Plateau (`khorat_plateau_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Thuận Châu (`thuan_chau`) | Tru Viện (`tru_vien_province`) | Red River Delta (`red_river_delta_area`) | `subtropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+
+### South China (`south_china_region`) - 17 locations
+
+| Location | Province | Area | Climate | Vegetation | Vanilla RGO | Global Historical RGO | Just Goods startup | RGO Expansion assignment | Effective start | Proposed RGO | Review notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bōài (`boai`) | Guǎngnán (`guangnan_province`) | Yúnnán (`yunnan_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Bōchuān (`bochuan`) | Zhēnān (`zhenan_province`) | Guìzhōu (`guizhou_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Chānghuà (`changhua`) | Nánníngjūn (`nanningjun_province`) | Hǎiběi Hǎinán (`haibei_hainan_area`) | `tropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Dǎgǔ (`dagu_shunyuan`) | Shùnyuán (`shunyuan_province`) | Guìzhōu (`guizhou_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Dìngyuǎn (`dingyuan_chuxiong`) | Chǔxióng (`chuxiong_province`) | Yúnnán (`yunnan_area`) | `continental` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Héqū (`hequ_wuding`) | Wǔdìng (`wuding_province`) | Yúnnán (`yunnan_area`) | `continental` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Jiànshuǐ (`jianshui`) | Lín'ān (`linan_province`) | Yúnnán (`yunnan_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Jīnjī (`jinji`) | Shùnyuán (`shunyuan_province`) | Guìzhōu (`guizhou_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Kǎilǐ (`kaili`) | Píngyuè (`pingyue_province`) | Guìzhōu (`guizhou_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Lái'ān (`laian_tianzhou`) | Tiánzhōu (`tianzhou_province`) | Liǎngjiāng (`liangjiang_area`) | `subtropical` | `jungle` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Liánnán (`liannan`) | Liánzhōu (`lianzhou_guangdong_province`) | Guǎngdōng (`guangdong_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Luóshān (`luoshan_qujing`) | Qūjìng (`qujing_province`) | Yúnnán (`yunnan_area`) | `continental` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Mǎlóngtāláng (`malongtalang`) | Mǎlóngtāláng (`malongtalang_province`) | Yúnnán (`yunnan_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Matman (`matman`) | Mènglián (`menglian_province`) | Dàlǐ (`dali_area`) | `subtropical` | `forest` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Piānqiáo (`panqiao`) | Sīzhōu (`sizhou_guizhou_province`) | Guìzhōu (`guizhou_area`) | `subtropical` | `woods` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Qīngyuǎn (`qingyuan`) | Guǎngzhōu (`guangzhou_province`) | Guǎngdōng (`guangdong_area`) | `subtropical` | `woods` | `rice` | `legumes` | `none` | `none` | `legumes` |  |  |
+| Wǔcáo (`wucao`) | Guǎngxī (`guanxi_province`) | Yúnnán (`yunnan_area`) | `subtropical` | `grasslands` | `legumes` | `legumes` | `none` | `none` | `legumes` |  |  |
 
 ### Indonesia (`indonesia_region`) - 17 locations
 

@@ -13,6 +13,7 @@ import { addGrokipediaEvidence } from "../scripts/rgo-research/grokipedia.js";
 import {
   parseFruitReviewDecisions,
   parseFruitReviewLocations,
+  parseTuberReviewDecisions,
   parseTuberReviewLocations,
   parseLocationInput,
   parseResolutionReviewCsv,
@@ -114,12 +115,49 @@ test("tuber inventory parser reads all scoped effective Legume locations", async
     "utf8",
   );
   const locations = parseTuberReviewLocations(markdown);
-  assert.equal(locations.length, 178);
-  assert.equal(new Set(locations.map((location) => location.id)).size, 178);
-  assert.equal(new Set(locations.map((location) => location.eu5RegionId)).size, 17);
+  const decisions = parseTuberReviewDecisions(markdown);
+  assert.equal(locations.length, 216);
+  assert.equal(decisions.length, 216);
+  assert.equal(new Set(locations.map((location) => location.id)).size, 216);
+  assert.equal(new Set(locations.map((location) => location.eu5RegionId)).size, 20);
   assert.equal(
     locations.filter((location) => location.eu5RegionId === "brazil_region").length,
     45,
+  );
+  assert.equal(
+    locations.filter((location) => location.eu5RegionId === "bengal_region").length,
+    4,
+  );
+  assert.equal(
+    locations.filter((location) => location.eu5RegionId === "indochina_region").length,
+    17,
+  );
+  assert.equal(
+    locations.filter((location) => location.eu5RegionId === "south_china_region").length,
+    17,
+  );
+  assert.equal(
+    decisions.filter(
+      (decision) => decision.proposedRgo && decision.proposedRgo !== "legumes",
+    ).length,
+    80,
+  );
+  assert.equal(
+    decisions.filter((decision) => decision.proposedRgo === "legumes").length,
+    98,
+  );
+  assert.equal(
+    decisions.filter((decision) => decision.proposedRgo === null).length,
+    38,
+  );
+  assert.deepEqual(
+    Object.fromEntries(
+      ["cassava", "taro", "sweetpotato"].map((good) => [
+        good,
+        decisions.filter((decision) => decision.proposedRgo === good).length,
+      ]),
+    ),
+    { cassava: 38, taro: 34, sweetpotato: 8 },
   );
   assert.ok(locations.every((location) => location.englishName.length > 0));
   assert.ok(

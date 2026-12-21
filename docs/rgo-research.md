@@ -113,10 +113,12 @@ repository root. To resolve the provisional tuber review, pass
 `--input locations.json` to `resolve`; provide an array of objects with stable
 `id`, `englishName`, and `context` strings.
 
-The current tuber review inventory contains the 178 effective-start Legumes
-locations in the user's 21 selected regions, including 45 in Brazil. Its RGO
-layers are shown explicitly; the ten provisional tuber preview handoffs are
-excluded, and candidate rows do not approve assignments.
+The current tuber review inventory contains the 216 effective-start Legumes
+locations in the user's 24 selected regions, including 45 in Brazil, four in
+Bengal, and 17 each in Indochina and South China. Its RGO layers are shown
+explicitly; the ten provisional tuber preview handoffs are excluded. Of the
+216 candidates, 80 reviewed tuber placements are in the Phase 1 package, 98
+retain Legumes, and 38 blank proposals remain unassigned.
 
 ## Candidate goods and preference
 
@@ -129,8 +131,8 @@ Selectable candidates are only:
   Asia tropical orchard, banana, citrus orchard, coconut, date palm, Eurasia
   stone-fruit orchard, Eurasia temperate orchard, grapes, mango,
   Mediterranean orchard, pineapple, tamarind, cassava, taro, and sweet potato.
-  The tuber inventory remains provisional and does not approve starting
-  assignments.
+  The tuber inventory is the source for reviewed Phase 1 tuber placements;
+  blank proposals are not emitted as assignments.
 
 Generic `fruit` is always excluded. Historical RGOs - Global, RGO Harmony, and
 other mods are not candidate sources. The candidate preference order is:

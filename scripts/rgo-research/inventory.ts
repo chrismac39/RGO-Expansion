@@ -16,6 +16,11 @@ export interface FruitReviewDecision {
   proposedRgo: string | null;
 }
 
+export interface TuberReviewDecision {
+  locationId: string;
+  proposedRgo: string | null;
+}
+
 function splitMarkdownTableRow(line: string): string[] {
   const cells: string[] = [];
   let cell = "";
@@ -197,7 +202,9 @@ export async function readFruitReviewLocations(
   return parseFruitReviewLocations(await readFile(inventoryPath, "utf8"));
 }
 
-export function parseTuberReviewLocations(markdown: string): LocationInput[] {
+function parseTuberReviewRows(
+  markdown: string,
+): Array<{ location: LocationInput; proposedRgo: string | null }> {
   const heading = "## Location inventory";
   const headingIndex = markdown.indexOf(heading);
   if (headingIndex < 0) {
@@ -224,7 +231,8 @@ export function parseTuberReviewLocations(markdown: string): LocationInput[] {
     "Proposed RGO",
     "Review notes",
   ];
-  const locations: LocationInput[] = [];
+  const rows: Array<{ location: LocationInput; proposedRgo: string | null }> =
+    [];
   let currentRegion: { id: string; name: string } | undefined;
 
   for (const [lineIndex, line] of section.split(/\r?\n/).entries()) {
@@ -278,26 +286,42 @@ export function parseTuberReviewLocations(markdown: string): LocationInput[] {
       `Effective start RGO: ${uncodeCell(cells[9])}`,
       "Research historically appropriate tuber cultivation; distinguish pre-1337 cultivation from later diffusion.",
     ].join("; ");
-    locations.push({
-      id: location.id,
-      englishName: location.name,
-      context,
-      eu5Province: province.name,
-      eu5ProvinceId: province.id,
-      eu5Area: area.name,
-      eu5AreaId: area.id,
-      eu5Region: currentRegion.name,
-      eu5RegionId: currentRegion.id,
+    rows.push({
+      location: {
+        id: location.id,
+        englishName: location.name,
+        context,
+        eu5Province: province.name,
+        eu5ProvinceId: province.id,
+        eu5Area: area.name,
+        eu5AreaId: area.id,
+        eu5Region: currentRegion.name,
+        eu5RegionId: currentRegion.id,
+      },
+      proposedRgo: uncodeCell(cells[10]) || null,
     });
   }
 
-  if (locations.length === 0) {
+  if (rows.length === 0) {
     throw new Error("Tuber review inventory contains no candidate rows");
   }
-  if (new Set(locations.map((location) => location.id)).size !== locations.length) {
+  if (new Set(rows.map(({ location }) => location.id)).size !== rows.length) {
     throw new Error("The tuber review table contains duplicate location IDs");
   }
-  return locations;
+  return rows;
+}
+
+export function parseTuberReviewLocations(markdown: string): LocationInput[] {
+  return parseTuberReviewRows(markdown).map(({ location }) => location);
+}
+
+export function parseTuberReviewDecisions(
+  markdown: string,
+): TuberReviewDecision[] {
+  return parseTuberReviewRows(markdown).map(({ location, proposedRgo }) => ({
+    locationId: location.id,
+    proposedRgo,
+  }));
 }
 
 export function parseLocationInput(value: unknown): LocationInput[] {

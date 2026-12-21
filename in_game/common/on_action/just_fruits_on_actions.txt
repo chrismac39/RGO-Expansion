@@ -49,6 +49,7 @@ just_fruits_apply_starting_rgos = {
 		just_fruits_assign_silk = yes
 		just_fruits_assign_stone = yes
 		just_fruits_assign_sugar = yes
+		just_fruits_assign_sweetpotato = yes
 		just_fruits_assign_tamarind = yes
 		just_fruits_assign_taro = yes
 		just_fruits_assign_wheat = yes

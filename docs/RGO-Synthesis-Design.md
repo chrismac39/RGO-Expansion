@@ -5,9 +5,9 @@
 This document records the Phase 1 design described in the RGO Synthesis
 Workshop draft, its implementation status, and the remaining compatibility and
 production-chain questions. The approved fruit and orchard goods and location
-assignments are implemented in RGO Expansion. Cassava, taro, and sweet potato
-are integrated as raw-material goods; their location assignments remain
-pending the tuber location review. The in-game playtest exposed a startup-order
+assignments and 80 reviewed tuber placements are implemented in RGO Expansion.
+Cassava, taro, and sweet potato are integrated as raw-material goods; 38
+additional tuber candidates remain unreviewed and unchanged. The in-game playtest exposed a startup-order
 collision at Qalyub: Just Goods' Limestone setter ran after the regular RGO
 Expansion Citrus assignment. The generated package now reapplies every fruit
 and orchard assignment that conflicts with an installed Just Goods
@@ -41,9 +41,10 @@ validated Phase 1 raw goods and starting RGO placement.
 
 The former Concordia `rgo-synthesis` profile targeted EU5 1.4.5 and reused
 RGO Harmony's compatibility payload unchanged. This standalone repository
-now defines 18 custom raw goods and 961 fruit and orchard game-start RGO assignments (759
-reviewed assignments, 18 additional location overrides, and 184 effective
-Wine-to-Grapes conversions); it does not import that compatibility payload.
+now defines 18 custom raw goods and applies 1,041 game-start RGO assignments:
+961 fruit and orchard assignments (759 reviewed assignments, 18 additional
+location overrides, and 184 effective Wine-to-Grapes conversions), plus 80
+reviewed tuber placements; it does not import that compatibility payload.
 Buildings, production methods, consolidation rules, and production changes
 remain out of scope. RGO Expansion is intended to replace Fruits Expanded
 integration in the playset; Fruits Expanded is not a dependency.
@@ -75,9 +76,10 @@ The design also responds to Fruits Expanded's species-level granularity:
   cherries.
 
 Cassava, taro, and sweet potato are integrated into this mod as separate goods.
-Their starting location assignments and later diffusion remain pending
-historical review; see the [tuber design](./RGO-Tubers-Design.md) and
-[provisional tuber locations](../decisions/tuber-location-review.md).
+Their 80 reviewed starting location assignments are implemented; later crop
+diffusion and 38 additional unreviewed candidates remain out of scope. See the
+[tuber design](./RGO-Tubers-Design.md) and
+[tuber location review](../decisions/tuber-location-review.md).
 
 Synthesis therefore groups related fruit crops into economically meaningful
 categories while separately representing distinctive fruit crops and Old

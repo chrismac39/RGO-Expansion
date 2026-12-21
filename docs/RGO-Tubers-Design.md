@@ -4,10 +4,10 @@
 
 The RGO Expansion tuber roster covers crops whose edible yield is primarily
 harvested from underground storage organs: cassava, taro, and sweet potato.
-Their raw-material goods, shared demand/modifier support, and initial
-climate-demand and tropical-production rules are implemented. Starting
-location assignments, crop diffusion, and final economic balancing remain
-unapproved.
+Their raw-material goods, shared demand/modifier support, initial climate-
+demand and tropical-production rules, and 80 reviewed Phase 1 starting
+assignments are implemented. Broader crop diffusion and final economic
+balancing remain unapproved.
 
 The target timeframe is 1337–1836. Native cultivation at the 1337 start and
 later crop diffusion must be researched separately; modern cultivation alone
@@ -16,7 +16,7 @@ demand baseline. Cassava and Taro have food value 5 to match Legumes and
 stronger demand in tropical/subtropical climates; Sweet Potato retains
 Potato's food value 8 and has neutral demand across climates. All three remain
 eligible for tropical production despite using Potato as their baseline.
-No starting assignments are approved by this economic decision.
+The economic baseline does not itself approve additional location assignments.
 
 ## Initial crop roster
 
@@ -35,22 +35,23 @@ of related crops are final remains open for review.
 ## Location decisions
 
 The current [tuber location review](../decisions/tuber-location-review.md)
-lists every effective-start `legumes` location in the user's 21 selected
+lists every effective-start `legumes` location in the user's 24 selected
 regions after vanilla, Historical RGOs - Global, Just Goods startup setters,
-and existing RGO Expansion assignments are applied. It contains 178
-candidates across 17 regions, including 45 in Brazil. Caribbean, Southern
-Africa, Zimbabwe, and Micronesia have no effective Legumes locations in this
-stack. The candidate
+and existing RGO Expansion assignments are applied. It contains 216
+candidates across 20 regions, including 45 in Brazil, four in Bengal, and 17
+each in Indochina and South China. Caribbean, Southern Africa, Zimbabwe, and
+Micronesia have no effective Legumes locations in this stack. The candidate
 list is exhaustive for that filter, not an assignment decision.
 
 The user has completed the Andes, Colombia, Chaco, Brazil, Central America,
 Mesoamerica, Guinea, Central Africa, Sahel, Kongo, Great Lakes, Swahili Coast,
 Indonesia, Polynesia, Melanesia, Australia, and New Zealand reviews: 98
-locations retain Legumes, eight are proposed for Sweet Potato, 38 for Cassava,
-and 34 for Taro. These review decisions have not yet been implemented as
-starting-map assignments. The previous provisional Cassava and Taro leads and
-the ten-location preview remain separate; do not treat them as confirmed
-replacements or infer a crop assignment from a region or climate alone.
+locations retain Legumes, eight receive Sweet Potato, 38 Cassava, and 34 Taro.
+The 80 tuber placements are implemented as Phase 1 starting-map assignments.
+The previous provisional Cassava and Taro leads and the ten-location preview
+remain separate; do not treat them as confirmed replacements or infer a crop
+assignment from a region or climate alone. The 38 newly added Bengal,
+Indochina, and South China candidates remain unreviewed and unchanged.
 
 For each location, distinguish pre-1337 cultivation from later diffusion,
 require location-specific evidence where available, and keep uncertain

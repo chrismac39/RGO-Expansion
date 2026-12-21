@@ -8,7 +8,10 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseFruitReviewDecisions } from "./rgo-research/inventory.js";
+import {
+  parseFruitReviewDecisions,
+  parseTuberReviewDecisions,
+} from "./rgo-research/inventory.js";
 
 const rootDirectory = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -71,9 +74,11 @@ const ageIds = [
 ] as const;
 
 interface PhaseOneDecisions {
+  tuberSourceInventory: string;
   sourceInventory: string;
   approvedProposalCount: number;
   assignmentCount: number;
+  approvedTuberAssignmentCount: number;
   tuberHandoffs: Array<{ locationId: string; good: string }>;
   reviewedOverrides: Array<{
     locationId: string;
@@ -1077,9 +1082,10 @@ export function parseGoodsConfig(value: unknown): PhaseOneGood[] {
 function parseDecisionConfig(value: unknown): PhaseOneDecisions {
   const record = requireRecord(value, "config/phase-one-rgo-decisions.json");
   if (
-    record.version !== 2 ||
+    record.version !== 3 ||
     typeof record.approvedProposalCount !== "number" ||
     typeof record.assignmentCount !== "number" ||
+    typeof record.approvedTuberAssignmentCount !== "number" ||
     !Array.isArray(record.tuberHandoffs) ||
     !Array.isArray(record.reviewedOverrides) ||
     !Array.isArray(record.locationOverrides)
@@ -1156,6 +1162,11 @@ function parseDecisionConfig(value: unknown): PhaseOneDecisions {
   }
   const maiana = requireRecord(record.maianaAtoll, "Maiana Atoll decision");
   return {
+    tuberSourceInventory: requireString(
+      record,
+      "tuberSourceInventory",
+      "Phase 1 decision config",
+    ),
     sourceInventory: requireString(
       record,
       "sourceInventory",
@@ -1163,6 +1174,7 @@ function parseDecisionConfig(value: unknown): PhaseOneDecisions {
     ),
     approvedProposalCount: record.approvedProposalCount,
     assignmentCount: record.assignmentCount,
+    approvedTuberAssignmentCount: record.approvedTuberAssignmentCount,
     tuberHandoffs: handoffs,
     reviewedOverrides,
     locationOverrides,
@@ -1267,6 +1279,32 @@ async function loadBuildInput(
     "utf8",
   );
   const reviewDecisions = parseFruitReviewDecisions(inventory);
+  const tuberInventory = await readFile(
+    path.join(rootDirectory, decisions.tuberSourceInventory),
+    "utf8",
+  );
+  const tuberReviewDecisions = parseTuberReviewDecisions(tuberInventory);
+  const tuberAssignments = tuberReviewDecisions.flatMap((decision) => {
+    if (!decision.proposedRgo || decision.proposedRgo === "legumes") {
+      return [];
+    }
+    if (
+      !goods.some(
+        (good) =>
+          good.id === decision.proposedRgo && good.baseline === "potato",
+      )
+    ) {
+      throw new Error(
+        `Tuber review proposal for ${decision.locationId} is not a configured tuber good: ${decision.proposedRgo}`,
+      );
+    }
+    return [{ locationId: decision.locationId, good: decision.proposedRgo }];
+  });
+  if (tuberAssignments.length !== decisions.approvedTuberAssignmentCount) {
+    throw new Error(
+      `Approved tuber assignment count is ${tuberAssignments.length}; expected ${decisions.approvedTuberAssignmentCount}`,
+    );
+  }
   const handoffIds = decisions.tuberHandoffs.map(
     (handoff) => handoff.locationId,
   );
@@ -1354,6 +1392,7 @@ async function loadBuildInput(
       good: decisions.wineToGrapes.targetGood,
     })),
   );
+  assignments.push(...tuberAssignments);
   const assignmentsWithTuberPreview = includeTuberHandoffPreview(
     assignments,
     decisions.tuberHandoffs,
@@ -1368,6 +1407,7 @@ async function loadBuildInput(
   }
   const expectedAssignmentCount =
     decisions.assignmentCount +
+    decisions.approvedTuberAssignmentCount +
     (includeTuberPreview ? decisions.tuberHandoffs.length : 0);
   if (assignmentsWithTuberPreview.length !== expectedAssignmentCount) {
     throw new Error(

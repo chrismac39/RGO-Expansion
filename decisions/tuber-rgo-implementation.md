@@ -20,10 +20,11 @@ The crop-origin tags follow the project's design: cassava and sweet potato
 are marked as New World goods; taro is marked as an Old World, Asian-origin
 good. Vanilla `fruit` and `potato` remain unchanged.
 
-This implementation intentionally does not assign any locations. Its
-Potato-derived location potential is a provisional production rule, adapted to
-allow tropical climates; it does not approve any location-by-location
-assignment. The existing location review remains provisional and incomplete.
-Age-specific demand curves and discovery-event triggers are deferred until
-their historical and balance decisions are reviewed. No starting tuber RGO is
-established anywhere on the map.
+Phase 1 applies the 80 reviewed tuber placements in
+`decisions/tuber-location-review.md`: 38 Cassava, 34 Taro, and eight Sweet
+Potato. The 98 locations reviewed to retain Legumes are unchanged. The 38
+blank candidates added for Bengal, Indochina, and South China and the ten
+earlier provisional handoffs are not assignments. The Potato-derived
+location-potential rule remains a production rule, not approval of any
+additional location. Age-specific demand curves and discovery-event triggers
+remain deferred.

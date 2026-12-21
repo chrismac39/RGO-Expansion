@@ -4,13 +4,14 @@ RGO Expansion is the source repository for a single EU5 mod combining fruit,
 orchard, and tuber goods. It defines 18 custom raw-material goods: 15 fruit and
 orchard goods plus cassava, taro, and sweet potato.
 
-The current fruit and orchard release applies 961 starting RGO assignments:
-759 reviewed assignments, 18 additional location overrides, and 184 effective
-Wine-to-Grapes conversions. Tubers are integrated as goods with their own
-food, demand, modifier, icon, and localization support, but have no starting
-location assignments yet. Their provisional location review is incomplete;
-do not treat its proposals as approved map changes. Buildings, production
-methods, wineries, and broader agricultural balancing remain out of scope.
+The Phase 1 release applies 1,041 starting RGO assignments: 961 fruit and
+orchard assignments (759 reviewed assignments, 18 additional location
+overrides, and 184 effective Wine-to-Grapes conversions) plus 80 reviewed
+tuber assignments (38 Cassava, 34 Taro, and eight Sweet Potato). The tuber
+review leaves 98 locations as Legumes and 38 newly inventoried candidates
+unreviewed; those locations and ten earlier provisional handoffs receive no
+tuber assignment. Buildings, production methods, wineries, and broader
+agricultural balancing remain out of scope.
 
 See the [synthesis design](docs/RGO-Synthesis-Design.md),
 [tuber design](docs/RGO-Tubers-Design.md),
@@ -48,15 +49,15 @@ npm run typecheck
 ```
 
 Install the assembled `dist/rgo_expansion` folder as one mod and enable it
-after its required dependencies. Start a fresh campaign to apply the reviewed
-fruit and orchard assignments. Tuber goods remain unassigned until the location
-review and subsequent decisions are complete.
+after its required dependencies. Start a fresh campaign to apply all reviewed
+fruit, orchard, and tuber assignments. Existing saves will not receive these
+initial assignments.
 
-For in-game inspection before the full tuber review, build the explicit
-provisional preview. It adds the ten saved tuber handoffs (four Cassava and six
-Taro) without changing the approved decision file; Maiana Atoll remains
+For local visual inspection, the explicit provisional preview adds the ten
+early tuber handoffs (four Cassava and six Taro) on top of the 80 approved
+tuber assignments without changing the decision file; Maiana Atoll remains
 Coconut. This overwrites `dist/rgo_expansion` with preview assignments. Rebuild
-with the default command to return to the unassigned-tuber package.
+with the default command to restore the release package.
 
 ```sh
 npm run build:mod:tuber-preview
