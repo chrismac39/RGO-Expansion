@@ -676,6 +676,39 @@ test("starting winery levels follow converted Wine RGO levels and location rank"
   assert.equal([...onActions.matchAll(/value = rgo_level/g)].length, 2);
 });
 
+test("wine production leaves a quarter of matching baseline Grapes output", async () => {
+  const methods = [
+    {
+      file: "in_game/common/production_methods/zzzzzz_just_fruits_vineyard_village.txt",
+      id: "vineyard_village_wine",
+      icon: "market_village",
+    },
+    {
+      file: "in_game/common/building_types/zzzzzz_just_fruits_wineries.txt",
+      id: "vintner_grape_wine",
+      icon: "brewery",
+    },
+  ];
+
+  for (const method of methods) {
+    const source = await readFile(
+      path.join(rootDirectory, method.file),
+      "utf8",
+    );
+    const block = source.match(
+      new RegExp(`${method.id} = \\{([\\s\\S]*?)\\n\\s*\\}`),
+    )?.[1];
+    assert.ok(block, `Missing production method ${method.id}`);
+    assert.match(block, /icon_type = building_type/);
+    assert.match(block, new RegExp(`icon = ${method.icon}\\b`));
+
+    const grapesInput = Number(block.match(/\bgrapes = ([\d.]+)/)?.[1]);
+    const wineOutput = Number(block.match(/\boutput = ([\d.]+)/)?.[1]);
+    assert.equal(1 - grapesInput, 0.25);
+    assert.equal(wineOutput, 1);
+  }
+});
+
 test("Cheese baseline parser reads the installed-style fields and special demand", () => {
   assert.deepEqual(cheeseBaseline, {
     food: 4,

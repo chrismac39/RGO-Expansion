@@ -387,7 +387,7 @@ required or included in this playset.
 Vanilla EU5 has `wine` as a directly extracted RGO, while Fruits Expanded
 adds grapes as a separate agricultural good. RGO Expansion uses:
 
-`Grape RGO → Brewery (Grape Wine Production) → Wine Good`
+`Grape RGO → Vineyard Village or Vintner → Wine Good`
 
 The installed Historical RGOs - Global 1.4 map has 191 Wine assignments.
 Just Goods 1.1.0 replaces seven of those at game start with other goods; Just
@@ -401,11 +401,16 @@ new buildings instead of changing the Brewery or vanilla Winery:
   structure with one production method.
 - `vintner` is an urban guild building with one production method.
 
-Both methods consume 1.154 grapes, 0.157 lumber, and 0.092 tools to produce
-1 wine per level. This follows the installed vanilla Winery's
-`fruit_winery_maintenance` recipe, replacing Fruit with Grapes. The unmodified
-RGO baseline is 1 good per level at full employment; both building methods
-use `output = 1`, before building employment and output modifiers.
+Both methods consume 0.75 grapes, 0.157 lumber, and 0.092 tools to produce
+1 wine per level. The 0.75 grape input reserves 25% of the matching unmodified
+Grape RGO output for food-market availability. The unmodified RGO baseline is
+1 good per level at full employment; both building methods use `output = 1`,
+before building employment and output modifiers.
+
+The rural production method reuses the vanilla Market Village icon and the
+urban method reuses the vanilla Brewery icon via `icon_type = building_type`.
+Vintner uses Brewery's `factory_small` graphical tag. The mod references these
+installed assets without copying vanilla artwork into the package.
 
 After startup RGO conflicts are finalized, the mod adds Vineyard Village
 levels to rural locations and Vintner levels to other settlement ranks. Each

@@ -53,9 +53,9 @@ vintner = {
 
 	unique_production_methods = {
 		vintner_grape_wine = {
-			icon_type = goods
-			icon = grapes
-			grapes = 1.154
+			icon_type = building_type
+			icon = brewery
+			grapes = 0.75
 			lumber = 0.157
 			tools = 0.092
 

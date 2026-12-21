@@ -15,14 +15,20 @@ adds two separately buildable buildings:
   settlement availability, employment scale, and guild structure. It has only
   one production method: `vintner_grape_wine`.
 
-Both methods consume 1.154 Grapes, 0.157 Lumber, and 0.092 Tools, producing 1
-vanilla Wine per building level. The recipe follows the installed Winery's
-`fruit_winery_maintenance` method, replacing Fruit with Grapes and retaining
-the supporting inputs. Output `1` matches the vanilla RGO baseline of one good
-per level before employment and output modifiers. The installed game's RGO
-tooltip reports per-level output as total output divided by maximum RGO
-workers; the [EU5 RGO reference](https://eu5.paradoxwikis.com/Resource_gathering_operation#RGO_production)
+Both methods consume 0.75 Grapes, 0.157 Lumber, and 0.092 Tools, producing 1
+vanilla Wine per building level. The 0.75 Grapes input reserves 25% of the
+matching unmodified Grapes RGO output for food-market availability. Output `1`
+matches the vanilla RGO baseline of one good per level before employment and
+output modifiers. The installed game's RGO tooltip reports per-level output as
+total output divided by maximum RGO workers; the
+[EU5 RGO reference](https://eu5.paradoxwikis.com/Resource_gathering_operation#RGO_production)
 documents the unmodified one-good baseline.
+
+The rural method reuses the vanilla Market Village building icon, and the
+urban method reuses the vanilla Brewery building icon through
+`icon_type = building_type`. The Vintner also uses Brewery's vanilla
+`factory_small` graphical tag. These are references to installed assets; no
+vanilla artwork is copied into the mod.
 
 At game start, after RGO startup conflicts are finalized, each of the 184
 converted Wine locations receives building levels equal to its current

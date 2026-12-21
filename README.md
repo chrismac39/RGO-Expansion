@@ -13,7 +13,9 @@ unreviewed; those locations and ten earlier provisional handoffs receive no
 tuber assignment. Version 0.2.0 adds the rural Vineyard Village and urban
 Vintner buildings. Each has one Grapes-to-Wine production method that outputs
 1 Wine per building level without output modifiers; matching building levels
-are added at game start where Wine RGOs are converted to Grapes.
+are added at game start where Wine RGOs are converted to Grapes. Each level
+consumes 0.75 Grapes, leaving 25% of matching unmodified RGO output available
+for food markets.
 
 See the [synthesis design](docs/RGO-Synthesis-Design.md),
 [tuber design](docs/RGO-Tubers-Design.md),
