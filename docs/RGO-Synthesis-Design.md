@@ -35,10 +35,11 @@ The detailed agricultural-development proposal below is a foundation for
 Phase 2, not a Phase 1 release requirement. Phase 1's approved roster and
 assignments are recorded in the [release decisions](../decisions/phase-one-release.md).
 
-The agricultural-development proposal in
-[Agricultural development and diversification](#agricultural-development-and-diversification)
-remains Phase 2 design work. It does not expand the current release beyond
-validated Phase 1 raw goods and starting RGO placement.
+Version 0.2.0 implements one narrow part of Phase 2: a grape-to-wine
+production method on the vanilla Brewery. The broader agricultural-development
+proposal in [Agricultural development and
+diversification](#agricultural-development-and-diversification) remains
+design work.
 
 The former Concordia `rgo-synthesis` profile targeted EU5 1.4.5 and reused
 RGO Harmony's compatibility payload unchanged. This standalone repository
@@ -46,9 +47,10 @@ now defines 18 custom raw goods and applies 1,041 game-start RGO assignments:
 961 fruit and orchard assignments (759 reviewed assignments, 18 additional
 location overrides, and 184 effective Wine-to-Grapes conversions), plus 80
 reviewed tuber placements; it does not import that compatibility payload.
-Buildings, production methods, consolidation rules, and production changes
-remain out of scope. RGO Expansion is intended to replace Fruits Expanded
-integration in the playset; Fruits Expanded is not a dependency.
+Beyond the Grape Wine Production method, new buildings, cultivation systems,
+consolidation rules, and broader production changes remain out of scope.
+RGO Expansion is intended to replace Fruits Expanded integration in the
+playset; Fruits Expanded is not a dependency.
 
 ## Objective and design rationale
 
@@ -383,24 +385,24 @@ required or included in this playset.
 Vanilla EU5 has `wine` as a directly extracted RGO, while Fruits Expanded
 adds grapes as a separate agricultural good. RGO Expansion uses:
 
-`Grape RGO → Winery Building → Wine Good`
+`Grape RGO → Brewery (Grape Wine Production) → Wine Good`
 
 The installed Historical RGOs - Global 1.4 map has 191 Wine assignments.
 Just Goods 1.1.0 replaces seven of those at game start with other goods; Just
 Fruits converts the remaining 184 effective Wine RGOs to `grapes`, preserving
 those explicit Just Goods assignments. The build verifies the conversion
 list against the installed Global map and Just Goods startup RGO setters.
-Wine remains a distinct good, but it will be produced through a new winery
-building and production chain rather than extracted directly from locations.
-Wineries will consume grapes and employ workers to manufacture wine.
+Wine remains a distinct vanilla raw-material good. Version 0.2.0 adds the
+`grapes_brewery_maintenance` unique production method to the existing vanilla
+Brewery through an `INJECT:brewery` patch. It consumes 1.154 grapes, 0.157
+lumber, and 0.092 tools to produce 1 wine, following the installed vanilla
+Winery's fruit-to-wine method as its initial economic baseline. This adds no
+new building and preserves the Brewery's existing production methods.
 
-This production-chain direction is decided for Phase 2. It is not part of the
-simple Phase 1 RGO-placement release. The winery's exact construction
-requirements, ownership, employment, production methods, input and output
-values, throughput, and balance remain to be developed. Inspect the installed
-vanilla winery, orchard, building, and production-method definitions before
-implementation, and account for compatibility layers that alter `wine`
-locations.
+The method and its runtime balance still require in-game testing. The
+implementation is based on the installed EU5 1.4.10 Brewery, Winery, and Wine
+definitions, and preserves the existing Wine-to-Grapes location compatibility
+with Historical RGOs - Global and Just Goods.
 
 ## Production methods: monastic fruit cultivation
 

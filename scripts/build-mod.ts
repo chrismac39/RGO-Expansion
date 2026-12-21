@@ -22,6 +22,8 @@ const outputDirectory = path.join(rootDirectory, "dist", "rgo_expansion");
 const utf8Bom = "\uFEFF";
 const vanillaDerivedEventPath =
   "in_game/events/0000_just_fruits_lancaster.txt";
+const breweryProductionPatchPath =
+  "in_game/common/building_types/zzzzzz_just_fruits_brewery_inject.txt";
 
 interface LocalConfig {
   gamePath: string;
@@ -113,6 +115,7 @@ interface BuildInput {
   vanillaFruitBlock: string;
   vanillaPotatoBlock: string;
   lancasterEventOverride: string;
+  breweryProductionPatch: string;
   artworkFiles: Map<string, Buffer>;
   metadata: string;
 }
@@ -1582,6 +1585,14 @@ async function loadBuildInput(
       );
     }
   }
+  const breweryProductionPatch = (
+    await readFile(
+      path.join(rootDirectory, ...breweryProductionPatchPath.split("/")),
+      "utf8",
+    )
+  )
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n");
   const metadata = await readFile(
     path.join(rootDirectory, ".metadata", "metadata.json"),
     "utf8",
@@ -1608,6 +1619,7 @@ async function loadBuildInput(
     vanillaFruitBlock,
     vanillaPotatoBlock,
     lancasterEventOverride,
+    breweryProductionPatch,
     artworkFiles,
     metadata,
   };
@@ -2029,6 +2041,7 @@ export function renderOnActions(
 
 function generatedTextFiles(input: BuildInput): Map<string, string> {
   return new Map([
+    [breweryProductionPatchPath, input.breweryProductionPatch],
     [
       "in_game/common/goods/just_fruits_goods.txt",
       renderGoods(
@@ -2100,7 +2113,10 @@ async function loadLocalizationFiles(
 ): Promise<Map<string, string>> {
   const localizationFiles = new Map<string, string>();
   const localizationBodies = new Map<string, string>();
-  const expectedIds = goods.flatMap((good) => [good.id, `${good.id}_desc`]);
+  const expectedIds = [
+    ...goods.flatMap((good) => [good.id, `${good.id}_desc`]),
+    "grapes_brewery_maintenance",
+  ];
 
   for (const language of languages) {
     const relativePath =

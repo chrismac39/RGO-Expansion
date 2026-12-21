@@ -10,8 +10,9 @@ overrides, and 184 effective Wine-to-Grapes conversions) plus 80 reviewed
 tuber assignments (38 Cassava, 34 Taro, and eight Sweet Potato). The tuber
 review leaves 98 locations as Legumes and 38 newly inventoried candidates
 unreviewed; those locations and ten earlier provisional handoffs receive no
-tuber assignment. Buildings, production methods, wineries, and broader
-agricultural balancing remain out of scope.
+tuber assignment. Version 0.2.0 adds a Grape Wine Production method to the
+vanilla Brewery, consuming Grapes to produce vanilla Wine. No new building or
+broader agricultural system is included.
 
 See the [synthesis design](docs/RGO-Synthesis-Design.md),
 [tuber design](docs/RGO-Tubers-Design.md),
