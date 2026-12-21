@@ -43,11 +43,14 @@ Africa, Zimbabwe, and Micronesia have no effective Legumes locations in this
 stack. The candidate
 list is exhaustive for that filter, not an assignment decision.
 
-Review candidates individually for the 1337 start date and crop-specific
-evidence. The previous provisional Cassava and Taro leads and the ten-location
-preview remain separate; do not treat them as confirmed replacements or infer
-a crop assignment from a region or climate alone. Retain Legumes where the
-evidence supports them.
+The user has completed the Andes, Colombia, Chaco, Brazil, Central America,
+Mesoamerica, Guinea, Central Africa, Sahel, Kongo, Great Lakes, Swahili Coast,
+Indonesia, Polynesia, Melanesia, Australia, and New Zealand reviews: 98
+locations retain Legumes, eight are proposed for Sweet Potato, 38 for Cassava,
+and 34 for Taro. These review decisions have not yet been implemented as
+starting-map assignments. The previous provisional Cassava and Taro leads and
+the ten-location preview remain separate; do not treat them as confirmed
+replacements or infer a crop assignment from a region or climate alone.
 
 For each location, distinguish pre-1337 cultivation from later diffusion,
 require location-specific evidence where available, and keep uncertain
