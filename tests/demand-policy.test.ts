@@ -597,7 +597,7 @@ test("Nile Delta startup modifiers replace Fruit with Citrus and Xeric bonuses",
   const effects = renderNileDeltaModifierEffects();
   const onActions = renderOnActions([
     { locationId: "sample", good: "grapes" },
-  ], []);
+  ], [], []);
   const locations = [
     ...effects.matchAll(/^\tlocation:([a-z0-9_]+) = \{/gm),
   ].map((match) => match[1]);
@@ -647,7 +647,7 @@ test("Just Goods RGO conflicts are finalized after startup callbacks", () => {
     { locationId: "sabu", good: "banana" },
   ]);
 
-  const onActions = renderOnActions(assignments, postLobbyOverrides);
+  const onActions = renderOnActions(assignments, postLobbyOverrides, []);
 
   assert.match(
     onActions,
@@ -657,6 +657,23 @@ test("Just Goods RGO conflicts are finalized after startup callbacks", () => {
     onActions,
     /just_fruits_finalize_startup_rgo_overrides = \{\s+effect = \{\s+location:qalyub = \{\s+change_raw_material = goods:citrus_orchard\s+\}\s+location:sabu = \{\s+change_raw_material = goods:banana/s,
   );
+});
+
+test("starting winery levels follow converted Wine RGO levels and location rank", () => {
+  const onActions = renderOnActions([], [], ["cochem"]);
+
+  assert.match(
+    onActions,
+    /on_game_started_after_lobby = \{\s+on_actions = \{\s+just_fruits_seed_starting_wine_buildings\s+\}\s+\}/s,
+  );
+  assert.match(
+    onActions,
+    /just_fruits_seed_starting_wine_buildings = \{\s+effect = \{\s+location:cochem = \{\s+if = \{\s+limit = \{\s+rgo_level > 0/s,
+  );
+  assert.match(onActions, /location_rank = location_rank:rural_settlement/);
+  assert.match(onActions, /building = building_type:vineyard_village/);
+  assert.match(onActions, /building = building_type:vintner/);
+  assert.equal([...onActions.matchAll(/value = rgo_level/g)].length, 2);
 });
 
 test("Cheese baseline parser reads the installed-style fields and special demand", () => {

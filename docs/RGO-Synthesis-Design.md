@@ -35,9 +35,11 @@ The detailed agricultural-development proposal below is a foundation for
 Phase 2, not a Phase 1 release requirement. Phase 1's approved roster and
 assignments are recorded in the [release decisions](../decisions/phase-one-release.md).
 
-Version 0.2.0 implements one narrow part of Phase 2: a grape-to-wine
-production method on the vanilla Brewery. The broader agricultural-development
-proposal in [Agricultural development and
+Version 0.2.0 implements one narrow part of Phase 2: the rural Vineyard
+Village and urban Vintner buildings, each with a single Grapes-to-Wine
+production method. Their game-start levels match the Wine RGO levels at
+locations converted to Grapes. The broader agricultural-development proposal
+in [Agricultural development and
 diversification](#agricultural-development-and-diversification) remains
 design work.
 
@@ -47,7 +49,7 @@ now defines 18 custom raw goods and applies 1,041 game-start RGO assignments:
 961 fruit and orchard assignments (759 reviewed assignments, 18 additional
 location overrides, and 184 effective Wine-to-Grapes conversions), plus 80
 reviewed tuber placements; it does not import that compatibility payload.
-Beyond the Grape Wine Production method, new buildings, cultivation systems,
+Beyond the Vineyard Village and Vintner, new cultivation systems,
 consolidation rules, and broader production changes remain out of scope.
 RGO Expansion is intended to replace Fruits Expanded integration in the
 playset; Fruits Expanded is not a dependency.
@@ -392,17 +394,29 @@ Just Goods 1.1.0 replaces seven of those at game start with other goods; Just
 Fruits converts the remaining 184 effective Wine RGOs to `grapes`, preserving
 those explicit Just Goods assignments. The build verifies the conversion
 list against the installed Global map and Just Goods startup RGO setters.
-Wine remains a distinct vanilla raw-material good. Version 0.2.0 adds the
-`grapes_brewery_maintenance` unique production method to the existing vanilla
-Brewery through an `INJECT:brewery` patch. It consumes 1.154 grapes, 0.157
-lumber, and 0.092 tools to produce 1 wine, following the installed vanilla
-Winery's fruit-to-wine method as its initial economic baseline. This adds no
-new building and preserves the Brewery's existing production methods.
+Wine remains a distinct vanilla raw-material good. Version 0.2.0 adds two
+new buildings instead of changing the Brewery or vanilla Winery:
 
-The method and its runtime balance still require in-game testing. The
-implementation is based on the installed EU5 1.4.10 Brewery, Winery, and Wine
-definitions, and preserves the existing Wine-to-Grapes location compatibility
-with Historical RGOs - Global and Just Goods.
+- `vineyard_village` is a rural-settlement clone of the vanilla Market Village
+  structure with one production method.
+- `vintner` is an urban guild building with one production method.
+
+Both methods consume 1.154 grapes, 0.157 lumber, and 0.092 tools to produce
+1 wine per level. This follows the installed vanilla Winery's
+`fruit_winery_maintenance` recipe, replacing Fruit with Grapes. The unmodified
+RGO baseline is 1 good per level at full employment; both building methods
+use `output = 1`, before building employment and output modifiers.
+
+After startup RGO conflicts are finalized, the mod adds Vineyard Village
+levels to rural locations and Vintner levels to other settlement ranks. Each
+location receives the same number of building levels as its current `rgo_level`
+for the converted Wine RGO. This is a level-for-level starting replacement,
+not a guarantee of identical realized output if staffing or modifiers differ.
+
+The implementation is based on installed EU5 1.4.10 Market Village, Winery,
+Wine, settlement-rank, and building-level effect definitions, and preserves
+the existing Wine-to-Grapes location compatibility with Historical RGOs -
+Global and Just Goods. Fresh-campaign testing is still required.
 
 ## Production methods: monastic fruit cultivation
 

@@ -22,8 +22,10 @@ const outputDirectory = path.join(rootDirectory, "dist", "rgo_expansion");
 const utf8Bom = "\uFEFF";
 const vanillaDerivedEventPath =
   "in_game/events/0000_just_fruits_lancaster.txt";
-const breweryProductionPatchPath =
-  "in_game/common/building_types/zzzzzz_just_fruits_brewery_inject.txt";
+const wineryBuildingsPath =
+  "in_game/common/building_types/zzzzzz_just_fruits_wineries.txt";
+const vineyardVillageProductionMethodPath =
+  "in_game/common/production_methods/zzzzzz_just_fruits_vineyard_village.txt";
 
 interface LocalConfig {
   gamePath: string;
@@ -111,11 +113,13 @@ interface BuildInput {
   cheeseBaseline: CheeseBaseline;
   assignments: RgoAssignment[];
   postLobbyRgoOverrides: RgoAssignment[];
+  wineToGrapesLocations: string[];
   discoveryAreas: Map<string, string[]>;
   vanillaFruitBlock: string;
   vanillaPotatoBlock: string;
   lancasterEventOverride: string;
-  breweryProductionPatch: string;
+  wineryBuildings: string;
+  vineyardVillageProductionMethod: string;
   artworkFiles: Map<string, Buffer>;
   metadata: string;
 }
@@ -1585,9 +1589,20 @@ async function loadBuildInput(
       );
     }
   }
-  const breweryProductionPatch = (
+  const wineryBuildings = (
     await readFile(
-      path.join(rootDirectory, ...breweryProductionPatchPath.split("/")),
+      path.join(rootDirectory, ...wineryBuildingsPath.split("/")),
+      "utf8",
+    )
+  )
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n");
+  const vineyardVillageProductionMethod = (
+    await readFile(
+      path.join(
+        rootDirectory,
+        ...vineyardVillageProductionMethodPath.split("/"),
+      ),
       "utf8",
     )
   )
@@ -1615,11 +1630,13 @@ async function loadBuildInput(
     cheeseBaseline,
     assignments: assignmentsWithTuberPreview,
     postLobbyRgoOverrides,
+    wineToGrapesLocations: decisions.wineToGrapes.locations,
     discoveryAreas,
     vanillaFruitBlock,
     vanillaPotatoBlock,
     lancasterEventOverride,
-    breweryProductionPatch,
+    wineryBuildings,
+    vineyardVillageProductionMethod,
     artworkFiles,
     metadata,
   };
@@ -1996,6 +2013,7 @@ export function renderNileDeltaModifierEffects(): string {
 export function renderOnActions(
   assignments: BuildInput["assignments"],
   postLobbyRgoOverrides: BuildInput["postLobbyRgoOverrides"],
+  wineToGrapesLocations: BuildInput["wineToGrapesLocations"],
 ): string {
   const effectCalls = [
     ...[...new Set(assignments.map((assignment) => assignment.good))]
@@ -2003,22 +2021,47 @@ export function renderOnActions(
       .map((good) => `\t\tjust_fruits_assign_${good} = yes`),
     "\t\tjust_fruits_replace_nile_delta_fruit_modifiers = yes",
   ].join("\n");
-  const postLobbyRgoFinalizer = postLobbyRgoOverrides.length > 0
+  const postLobbyActions = [
+    ...(postLobbyRgoOverrides.length > 0
+      ? ["just_fruits_finalize_startup_rgo_overrides"]
+      : []),
+    ...(wineToGrapesLocations.length > 0
+      ? ["just_fruits_seed_starting_wine_buildings"]
+      : []),
+  ];
+  const postLobbyRgoFinalizer = postLobbyActions.length > 0
     ? [
         "on_game_started_after_lobby = {",
         "\ton_actions = {",
-        "\t\tjust_fruits_finalize_startup_rgo_overrides",
+        ...postLobbyActions.map((action) => `\t\t${action}`),
         "\t}",
         "}",
         "",
-        "just_fruits_finalize_startup_rgo_overrides = {",
-        "\teffect = {",
-        ...postLobbyRgoOverrides.map(
-          ({ locationId, good }) =>
-            `\t\tlocation:${locationId} = {\n\t\t\tchange_raw_material = goods:${good}\n\t\t}`,
-        ),
-        "\t}",
-        "}",
+        ...(postLobbyRgoOverrides.length > 0
+          ? [
+              "just_fruits_finalize_startup_rgo_overrides = {",
+              "\teffect = {",
+              ...postLobbyRgoOverrides.map(
+                ({ locationId, good }) =>
+                  `\t\tlocation:${locationId} = {\n\t\t\tchange_raw_material = goods:${good}\n\t\t}`,
+              ),
+              "\t}",
+              "}",
+              "",
+            ]
+          : []),
+        ...(wineToGrapesLocations.length > 0
+          ? [
+              "just_fruits_seed_starting_wine_buildings = {",
+              "\teffect = {",
+              ...wineToGrapesLocations.map(
+                (locationId) =>
+                  `\t\tlocation:${locationId} = {\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\trgo_level > 0\n\t\t\t\t}\n\t\t\t\tif = {\n\t\t\t\t\tlimit = {\n\t\t\t\t\t\tlocation_rank = location_rank:rural_settlement\n\t\t\t\t\t}\n\t\t\t\t\tchange_building_level_in_location = {\n\t\t\t\t\t\tbuilding = building_type:vineyard_village\n\t\t\t\t\t\tvalue = rgo_level\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\telse = {\n\t\t\t\t\tchange_building_level_in_location = {\n\t\t\t\t\t\tbuilding = building_type:vintner\n\t\t\t\t\t\tvalue = rgo_level\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}`,
+              ),
+              "\t}",
+              "}",
+            ]
+          : []),
       ]
     : [];
   return [
@@ -2041,7 +2084,11 @@ export function renderOnActions(
 
 function generatedTextFiles(input: BuildInput): Map<string, string> {
   return new Map([
-    [breweryProductionPatchPath, input.breweryProductionPatch],
+    [wineryBuildingsPath, input.wineryBuildings],
+    [
+      vineyardVillageProductionMethodPath,
+      input.vineyardVillageProductionMethod,
+    ],
     [
       "in_game/common/goods/just_fruits_goods.txt",
       renderGoods(
@@ -2089,7 +2136,11 @@ function generatedTextFiles(input: BuildInput): Map<string, string> {
     ],
     [
       "in_game/common/on_action/just_fruits_on_actions.txt",
-      renderOnActions(input.assignments, input.postLobbyRgoOverrides),
+      renderOnActions(
+        input.assignments,
+        input.postLobbyRgoOverrides,
+        input.wineToGrapesLocations,
+      ),
     ],
     [
       "in_game/common/scripted_effects/just_fruits_rgo_effects.txt",
@@ -2115,7 +2166,12 @@ async function loadLocalizationFiles(
   const localizationBodies = new Map<string, string>();
   const expectedIds = [
     ...goods.flatMap((good) => [good.id, `${good.id}_desc`]),
-    "grapes_brewery_maintenance",
+    "vineyard_village",
+    "vineyard_village_desc",
+    "vineyard_village_wine",
+    "vintner",
+    "vintner_desc",
+    "vintner_grape_wine",
   ];
 
   for (const language of languages) {

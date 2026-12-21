@@ -36,6 +36,12 @@ preparing. Inspect the staged metadata, thumbnail, Workshop description, and
 versioned change notes. Confirm required items, attribution, redistribution
 permissions, and the intended private Workshop target before publishing.
 
+CMT reads `workshop/change-notes/<metadata-version>.bbcode`, strips the
+optional `[b]RGO Expansion <version>[/b]` source heading, and stages the body
+under Steam's `change-notes.bbcode` with a `[b]v<version>:[/b]` heading.
+Verify that staged file during `prepare`; this keeps the repository's notes
+versioned while matching the format uploaded to Steam.
+
 ## Explicit publish
 
 The first attempt created a Workshop item, and its ID is now saved to

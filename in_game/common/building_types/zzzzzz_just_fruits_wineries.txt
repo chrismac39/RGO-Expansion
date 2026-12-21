@@ -1,0 +1,69 @@
+﻿vineyard_village = {
+	audio_tier = 1
+	is_foreign = no
+	max_levels = rural_building_cap
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = peasants
+
+	is_village = yes
+	employment_size = village_employment_size
+
+	rural_settlement = yes
+	category = village_category
+
+	build_time = village_build_time
+	construction_demand = village_construction
+
+	possible_production_methods = {
+		vineyard_village_wine
+	}
+
+	modifier = {
+		local_merchant_capacity = 0.10
+		local_merchant_power = 0.10
+		local_market_access = 0.005
+		local_food_capacity = 50
+		local_peasants_estate_power = 0.25
+		local_peasant_enfranchisment = 0.01
+	}
+	raw_modifier = {
+		local_burghers_desired_pop = 0.01
+		local_laborers_desired_pop = 0.1
+		local_soldiers_desired_pop = 0.05
+	}
+}
+
+vintner = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+
+	category = consumer_goods_category
+	employment_size = guild_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+
+	unique_production_methods = {
+		vintner_grape_wine = {
+			icon_type = goods
+			icon = grapes
+			grapes = 1.154
+			lumber = 0.157
+			tools = 0.092
+
+			produced = wine
+			output = 1
+
+			category = guild_input
+			debug_max_profit = guild_profit_margin
+		}
+	}
+}

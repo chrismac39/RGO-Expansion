@@ -1,29 +1,49 @@
 # Grape-to-wine production decision
 
-Status: implemented in mod version 0.2.0; in-game balance still requires
-playtesting.
+Status: implemented for mod version 0.2.0; fresh-campaign testing remains
+required.
 
 RGO Expansion converts 184 effective vanilla Wine RGO assignments to Grapes.
-Rather than adding a second winery building, 0.2.0 adds the
-`grapes_brewery_maintenance` unique production method to the existing vanilla
-Brewery. The method consumes 1.154 Grapes, 0.157 Lumber, and 0.092 Tools and
-produces 1 vanilla Wine per building level.
+Instead of changing the Brewery or replacing vanilla's Winery, version 0.2.0
+adds two separately buildable buildings:
 
-The recipe follows the installed EU5 1.4.10 Winery's `fruit_winery_maintenance`
-method, replacing its Fruit input with Grapes and retaining the Wine output
-and supporting inputs. The Brewery's existing beer methods are preserved by
-using an `INJECT:brewery` database-entry patch rather than replacing the
-vanilla building definition.
+- `vineyard_village` is a rural-settlement clone of the vanilla Market Village
+  structure. It retains the village population, employment, cap, construction,
+  and local modifiers, but has only one production method:
+  `vineyard_village_wine`.
+- `vintner` is a new urban guild building, based on the vanilla Winery's
+  settlement availability, employment scale, and guild structure. It has only
+  one production method: `vintner_grape_wine`.
 
-Reference definitions were inspected in the installed game:
+Both methods consume 1.154 Grapes, 0.157 Lumber, and 0.092 Tools, producing 1
+vanilla Wine per building level. The recipe follows the installed Winery's
+`fruit_winery_maintenance` method, replacing Fruit with Grapes and retaining
+the supporting inputs. Output `1` matches the vanilla RGO baseline of one good
+per level before employment and output modifiers. The installed game's RGO
+tooltip reports per-level output as total output divided by maximum RGO
+workers; the [EU5 RGO reference](https://eu5.paradoxwikis.com/Resource_gathering_operation#RGO_production)
+documents the unmodified one-good baseline.
 
-- `game/in_game/common/building_types/production_beer.txt` (`brewery`)
-- `game/in_game/common/building_types/production_wine.txt`
-  (`fruit_winery_maintenance`)
+At game start, after RGO startup conflicts are finalized, each of the 184
+converted Wine locations receives building levels equal to its current
+`rgo_level`. Rural settlements receive Vineyard Village; town, city, and
+megalopolis locations receive Vintner. This preserves level-for-level
+starting capacity, while realized output can still differ with employment,
+market access, or modifiers.
+
+The implementation is based on the installed EU5 1.4.10 definitions:
+
+- `game/in_game/common/building_types/rural_buildings.txt`
+  (`market_village`)
+- `game/in_game/common/building_types/production_wine.txt` (`winery`)
 - `game/in_game/common/goods/00_raw_materials.txt` (`wine`)
+- `game/in_game/common/production_methods/village_production_methods.txt`
+- `game/in_game/events/economy/industrialization_events.txt`
+  (`change_building_level_in_location`)
+- `game/in_game/events/DHE/flavor_SWE.txt` (`rgo_level` as an effect value)
 
-The injection form for adding `unique_production_methods` was also checked
-against the installed Just Goods building injections. No vanilla game files
-are copied or modified by this decision. Static package validation does not
-prove runtime behavior; verify the new method in a fresh campaign before
-publishing.
+No vanilla game files are copied or modified. The new building definitions
+and production method are maintained as standalone RGO Expansion files.
+Static package validation does not prove runtime behavior; verify the
+settlement selection, seeded levels, and Wine output in a fresh campaign
+before publishing.

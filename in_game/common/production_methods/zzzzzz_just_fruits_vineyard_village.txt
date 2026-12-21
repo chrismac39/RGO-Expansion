@@ -1,0 +1,13 @@
+﻿vineyard_village_wine = {
+	icon_type = goods
+	icon = grapes
+	grapes = 1.154
+	lumber = 0.157
+	tools = 0.092
+
+	produced = wine
+	output = 1
+
+	debug_max_profit = rural_profit_margin
+	category = building_maintenance
+}

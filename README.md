@@ -10,9 +10,10 @@ overrides, and 184 effective Wine-to-Grapes conversions) plus 80 reviewed
 tuber assignments (38 Cassava, 34 Taro, and eight Sweet Potato). The tuber
 review leaves 98 locations as Legumes and 38 newly inventoried candidates
 unreviewed; those locations and ten earlier provisional handoffs receive no
-tuber assignment. Version 0.2.0 adds a Grape Wine Production method to the
-vanilla Brewery, consuming Grapes to produce vanilla Wine. No new building or
-broader agricultural system is included.
+tuber assignment. Version 0.2.0 adds the rural Vineyard Village and urban
+Vintner buildings. Each has one Grapes-to-Wine production method that outputs
+1 Wine per building level without output modifiers; matching building levels
+are added at game start where Wine RGOs are converted to Grapes.
 
 See the [synthesis design](docs/RGO-Synthesis-Design.md),
 [tuber design](docs/RGO-Tubers-Design.md),
