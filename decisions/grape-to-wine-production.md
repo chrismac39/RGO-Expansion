@@ -1,10 +1,10 @@
 # Grape-to-wine production decision
 
-Status: implemented for mod version 0.2.0; fresh-campaign testing remains
-required.
+Status: implemented for mod version 0.2.1; the maintainer reports successful
+fresh-campaign testing on 2026-12-21.
 
 RGO Expansion converts 184 effective vanilla Wine RGO assignments to Grapes.
-Instead of changing the Brewery or replacing vanilla's Winery, version 0.2.0
+Instead of changing the Brewery or replacing vanilla's Winery, version 0.2.1
 adds two separately buildable buildings:
 
 - `vineyard_village` is a rural-settlement clone of the vanilla Market Village

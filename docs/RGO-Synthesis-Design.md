@@ -35,7 +35,7 @@ The detailed agricultural-development proposal below is a foundation for
 Phase 2, not a Phase 1 release requirement. Phase 1's approved roster and
 assignments are recorded in the [release decisions](../decisions/phase-one-release.md).
 
-Version 0.2.0 implements one narrow part of Phase 2: the rural Vineyard
+Version 0.2.1 implements one narrow part of Phase 2: the rural Vineyard
 Village and urban Vintner buildings, each with a single Grapes-to-Wine
 production method. Their game-start levels match the Wine RGO levels at
 locations converted to Grapes. The broader agricultural-development proposal
@@ -394,7 +394,7 @@ Just Goods 1.1.0 replaces seven of those at game start with other goods; Just
 Fruits converts the remaining 184 effective Wine RGOs to `grapes`, preserving
 those explicit Just Goods assignments. The build verifies the conversion
 list against the installed Global map and Just Goods startup RGO setters.
-Wine remains a distinct vanilla raw-material good. Version 0.2.0 adds two
+Wine remains a distinct vanilla raw-material good. Version 0.2.1 adds two
 new buildings instead of changing the Brewery or vanilla Winery:
 
 - `vineyard_village` is a rural-settlement clone of the vanilla Market Village
