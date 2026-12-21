@@ -18,8 +18,9 @@ See the [synthesis design](docs/RGO-Synthesis-Design.md),
 [tuber location review](decisions/tuber-location-review.md),
 [asset workflow](docs/assets.md), and
 [research workflow](docs/rgo-research.md) before changing these materials.
-The Workshop page and change notes describe the combined mod. Publishing is
-never performed by repository, build, validation, or version operations.
+The Workshop page and change notes describe the combined mod. See the
+[Workshop publishing guide](docs/workshop-publishing.md) for the explicit CMT
+publish workflow; build, validation, and CMT preparation never upload.
 
 ## Dependencies and load order
 

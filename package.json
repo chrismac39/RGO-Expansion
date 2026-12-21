@@ -11,6 +11,7 @@
     "build:mod:tuber-preview": "tsx scripts/build-mod.ts --preview-tuber-handoffs",
     "validate:mod": "tsx scripts/build-mod.ts --check",
     "validate:mod:tuber-preview": "tsx scripts/build-mod.ts --check --preview-tuber-handoffs",
+    "workshop:cmt": "tsx scripts/workshop/cmt-cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts"
   },

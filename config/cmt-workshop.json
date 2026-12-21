@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "profiles": {
+    "rgo-expansion": {
+      "workshopDirectory": "workshop",
+      "workshopItemId": 3860476632
+    }
+  }
+}

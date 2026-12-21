@@ -1,0 +1,39 @@
+diff --git a/tools/upload.py b/tools/upload.py
+--- a/tools/upload.py
++++ b/tools/upload.py
+@@ -733,19 +733,22 @@
+     # 4. Handle Thumbnail
+-    thumb_release = os.path.join(ROOT_DIR, ".metadata", "thumbnail-release.png")
+-    thumb_std = os.path.join(ROOT_DIR, ".metadata", "thumbnail.png")
+-    thumb_dest = os.path.join(dest_meta_dir, "thumbnail.png")
++    def find_thumbnail(stem):
++        for extension in ("png", "jpg", "jpeg", "gif"):
++            candidate = os.path.join(ROOT_DIR, ".metadata", f"{stem}.{extension}")
++            if os.path.isfile(candidate):
++                return candidate
++        return None
++
++    thumb_release = find_thumbnail("thumbnail-release")
++    thumb_std = find_thumbnail("thumbnail")
+ 
+     if dev_mode:
+-        if os.path.exists(thumb_std):
+-            shutil.copy(thumb_std, thumb_dest)
+-        else:
+-            thumb_dest = None
++        selected_thumbnail = thumb_std
+     else:
+-        if os.path.exists(thumb_release):
+-            shutil.copy(thumb_release, thumb_dest)
+-        elif os.path.exists(thumb_std):
+-            shutil.copy(thumb_std, thumb_dest)
+-        else:
+-            thumb_dest = None
++        selected_thumbnail = thumb_release or thumb_std
++
++    thumb_dest = None
++    if selected_thumbnail:
++        thumb_dest = os.path.join(dest_meta_dir, os.path.basename(selected_thumbnail))
++        shutil.copy(selected_thumbnail, thumb_dest)
+ 
+     return (
