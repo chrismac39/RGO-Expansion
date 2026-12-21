@@ -15,6 +15,9 @@
 		10 = just_fruits_discovery.113
 		10 = just_fruits_discovery.114
 		10 = just_fruits_discovery.115
+		10 = just_fruits_discovery.116
+		10 = just_fruits_discovery.117
+		10 = just_fruits_discovery.118
 		chance_to_happen = 50
 	}
 }

@@ -5,28 +5,24 @@ friendly playset. It uses the vanilla EU5 map as its base and is intended to
 integrate with Historical RGOs - Global and Just Goods. Just Goods requires
 Community Mod Framework, so CMF is also required.
 
-The mod defines 18 custom goods and applies 1,041 starting RGO assignments:
-961 fruit and orchard assignments plus 80 reviewed tuber assignments (38
-Cassava, 34 Taro, and eight Sweet Potato). The 98 reviewed Legumes locations
-remain unchanged; 38 unreviewed candidates and ten earlier provisional
-handoffs receive no tuber assignment. Buildings, production methods, winery
-production, and broader agricultural changes are not included.
+The mod defines 18 custom goods, 15 fruit and 3 tubers, and applies 1,041 starting RGO assignments:
+961 fruit and orchard assignments plus 80 reviewed tuber assignments.
+Buildings, production methods, winery production, and broader agricultural changes are not included.
+
+[b]New Tuber goods[/b]
+[img]https://i.imgur.com/wm6GdMk.png[/img]
+
+[b]Tuber Placement Examples[/b]
+[img]https://i.imgur.com/3OQwoG6.png[/img]
+
+[b]Examples of Historically Informed Tuber placements[b]
+[img]https://i.imgur.com/wm6GdMk.png[/img]
 
 [b]What are the new Fruit RGO?[/b]
-[img]https://i.imgur.com/G5QBqB3.png[/img]
+[img]https://i.imgur.com/YKqZ2z7.jpeg[/img]
 
 [b]Why do you have weird fruit names?[/b]
-Vanilla and Just Goods both follow the same RGO naming convention of short, single word names for all RGO.
-This is a great system as the RGO mapmode especially works best with concise names that fit inside the location level map details.
-If I have a user facing fruit name of "Semi-arid Mediterranean Fruits and Nuts" then that will never be legible on the RGO map.
-However, Xeric is a nice concise name that is map legible and conveys the arid/dry theme of Mediterranean fruits and nuts nicely.
-All the artwork and icons should also help users who do not understand the RGO vocabulary I chose.
-
-[b]Tuber goods[/b]
-
-Cassava, Taro, and Sweet Potato are included as distinct food-producing raw
-goods. Phase 1 assigns them only to reviewed locations; unreviewed candidates
-remain at their existing RGOs. Vanilla Potato remains a separate good.
+[img]https://i.imgur.com/XatbNlb.png[/img]
 
 [b]Weird Fruit vocabulary explainer[/b]
 [list]
@@ -39,25 +35,14 @@ remain at their existing RGOs. Vanilla Potato remains a separate good.
 [/list]
 
 [b]Mod author logic for certain kinds of vanilla Fruit RGO changes[/b]
+[img]https://i.imgur.com/B0qU5uZ.png[/img]
 
-Fruit assignments use location-specific historical evidence wherever it is available from manual (NOT AI) websearches.
-Yes, I googled 759 EU5 locations manually so that took a lot of time.
-When sources describe a location as known or especially famous for a certain fruit, that fruit is preferred as the RGO even if other crops probably grew there too: the RGO system allows only one assignment per location.
-
-[list]
-[*]For example, Akre (Iraq) is assigned a Xeric orchard because sources particularly associate it with figs more than other fruits.
-[*]Assignments can change to a non-fruit good when evidence points elsewhere or does not support fruit cultivation. Peja (Balkans) is assigned Silk based on the meaning of its name, while Adilabad (India) is assigned sturdy grains because no useful evidence for fruit cultivation was found.
-[*]Where several fruits are plausible, a less common local fruit may be selected to avoid overloading a region with one crop. Kuga (Japan) for example, becomes stonefruit even though my websearches indicated it is NOT a fruit growing area but rather rice dominated. Japan is full of rice already so for balance reasons I simply made it stonefruit.
-[*]When evidence is inconclusive, the general approach is to retain the fruit assignment and use the best available regional context. Corbie (France) becomes a temperate orchard despite being in a broader area associated with vegetables, while accounting for the province's existing multiple neighboring legume assignments.
-[*]Historically known broader regional fruit cultivation can also guide an assignment where location-level evidence is scarce, as with Citrus in Granada and surrounding locations in southern Spain.
-[*]Clear evidence may also justify swapping assignments between nearby locations. Sukhnah and Deir ez-Zor (Syria) exchange fruit and wheat assignments to reflect their differing historical significance. In northern Britain, Selkirk's fruit assignment is moved to Roxburgh, whose local evidence better supports apples and pears, while Roxburgh's wool assignment moves to Selkirk.
-[*]For areas with little written evidence for game start dates, particularly the Americas, Sub-Saharan Africa and parts of Asia, forested and jungle locations may receive a representative native tropical orchard as a baseline.
-[*]Coastal and river-adjacent locations in these same undocumented areas may instead receive a regionally native prestige fruit to support colonial expansion desire in game. Tamarind and Banana in Africa, Pineapple on the tropics of the Americas, Coconut on Pacific islands and the American Pacific coast, and Mango in Asia.
-[/list]
+[b]Specific Vanilla Fruit RGO changes[/b]
+[img]https://i.imgur.com/o3VCkrb.png[/img]
 
 [b]Wine and grapes[/b]
 
-The broader design replaces Wine RGOs with grape-growing.
+The broader design replaces Wine RGOs with grapes as an RGO.
 A dedicated rural building and production method are intended to produce wine, matching vanilla wine production while moving it out of the RGO system.
 This production feature is planned and is not included in the current Phase 1 build.
 
@@ -80,7 +65,7 @@ order, with RGO Expansion after Just Goods:
 [/list]
 
 [b]Compatibility
-This mod alters RGO placements, adds custom raw-material goods, and includes discovery events for fruit and orchard goods.
+This mod alters RGO placements, adds custom raw-material goods, and includes discovery-demand events for fruit, orchard, and tuber goods.
 It should broadly be compatible with most other mods but it is not built with that in mind.
 If you notice a particular conflict please let me know and I will consider addressing.
 

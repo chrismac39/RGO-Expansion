@@ -28,8 +28,8 @@ unassigned. The ten early provisional handoffs remain outside this approved set:
 - The nine rows without a fruit proposal and Fifinda's provisional taro
   proposal remain unassigned; they are not among the 80 reviewed tuber
   placements.
-- All other populated proposals are implemented by RGO Expansion's fruit and
-  orchard system.
+- All other populated proposals in the fruit inventory are implemented by
+  RGO Expansion's fruit and orchard system.
 - Maiana Atoll remains coconut under the approved fruit and orchard review.
   Its provisional taro proposal is not an approved location assignment.
 - Eighteen locations outside the effective vanilla-fruit inventory receive
@@ -178,13 +178,12 @@ category, and per-good colors:
     applies to Blackburn and any eligible colonial subject capital market, so
     the anglosphere-focused basket is available in both.
   - Cahokia's new traders: America Temperate Orchard 2.5.
-- The event-demand file also defines a visible legacy-named
-  `just_fruits_<good>_found`
-  special-demand basket of 5 for each of the 15 fruit goods, following Just
-  Goods' special-demand block structure. A yearly country pulse can trigger
-  one event per fruit and country after the country has discovered an area
-  containing that good; the event adds its 5-point demand to the capital
-  market for 36 months.
+- The event-demand file defines a visible special-demand basket of 5 for each
+  of the 15 fruit goods (`just_fruits_<good>_found`) and three tubers
+  (`just_tubers_<good>_found`), following Just Goods' special-demand block
+  structure. A yearly country pulse can trigger one discovery event per good
+  and country after the country discovers an area containing it; the event
+  adds its 5-point demand to the capital market for 36 months.
 - Lancaster's option B still requires a discovered Madagascar location whose
   market produces a fruit good. The build reads the installed EU5
   `in_game/events/DHE/flavor_ENG.txt` and `in_game/map_data/definitions.txt`,
@@ -252,3 +251,12 @@ tuber placements in a fresh campaign before publishing.
 RGO Expansion contains both fruit and tuber goods. Only reviewed tuber
 placements are emitted; blank proposals and provisional handoffs are not
 assignments. No Workshop publishing is performed by build or validation.
+
+## Workshop preparation status
+
+The 0.1.0 Workshop page and change notes describe the assembled Phase 1
+package. The package has passed build, validation, the full test suite, and
+typecheck. No upload has been made. Before publishing, verify the tuber
+assignments in a fresh campaign, retain the written Paradox permission for the
+generated Lancaster event with the release records, and confirm the stable
+Workshop item and publishing channel.

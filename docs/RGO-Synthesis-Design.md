@@ -4,18 +4,19 @@
 
 This document records the Phase 1 design described in the RGO Synthesis
 Workshop draft, its implementation status, and the remaining compatibility and
-production-chain questions. The approved fruit and orchard goods and location
-assignments and 80 reviewed tuber placements are implemented in RGO Expansion.
-Cassava, taro, and sweet potato are integrated as raw-material goods; 38
-additional tuber candidates remain unreviewed and unchanged. The in-game playtest exposed a startup-order
+production-chain questions. The approved fruit and orchard assignments and 80
+reviewed tuber placements are implemented in RGO Expansion. Cassava, taro, and
+sweet potato are integrated as raw-material goods; 38 additional tuber
+candidates remain unreviewed and unchanged. The
+in-game playtest exposed a startup-order
 collision at Qalyub: Just Goods' Limestone setter ran after the regular RGO
 Expansion Citrus assignment. The generated package now reapplies every fruit
 and orchard assignment that conflicts with an installed Just Goods
 startup setter through a post-lobby finalizer. A fresh-campaign playtest
-confirmed the fix: Qalyub shows the upstream Limestone on the country-selection
-screen, then switches to Citrus after the campaign starts. Phase 1
-implementation is complete; broader economic balancing remains outside its
-scope.
+confirmed the fruit fix: Qalyub shows the upstream Limestone on the
+country-selection screen, then switches to Citrus after the campaign starts.
+A fresh-campaign playtest of the new tuber placements remains required before
+publishing. Broader economic balancing remains outside Phase 1.
 
 ## Release phases
 
@@ -428,10 +429,10 @@ feature is not part of the Phase 1 RGO-placement release.
    adequately represent their agricultural economies.
 6. Treat location mapping and any consolidation beyond the Phase 1 taxonomy
    as separately reviewable decisions.
-7. Maintain compatibility with EU5 1.4.5, Just Goods 1.1, Historical RGOs -
+7. Maintain compatibility with EU5 1.4.*, Just Goods 1.1, Historical RGOs -
    Global, and Just Goods' transitive Community Mod Framework dependency.
-   Keep the vanilla map as the base; More Locations is out of scope for this
-   version.
+   The release package is validated against installed EU5 1.4.10. Keep the
+   vanilla map as the base; More Locations is out of scope for this version.
 
 ## Desired outcome
 

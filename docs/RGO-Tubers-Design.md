@@ -6,8 +6,8 @@ The RGO Expansion tuber roster covers crops whose edible yield is primarily
 harvested from underground storage organs: cassava, taro, and sweet potato.
 Their raw-material goods, shared demand/modifier support, initial climate-
 demand and tropical-production rules, and 80 reviewed Phase 1 starting
-assignments are implemented. Broader crop diffusion and final economic
-balancing remain unapproved.
+assignments are implemented. Each tuber also has a discovery-demand event.
+Broader crop diffusion and final economic balancing remain unapproved.
 
 The target timeframe is 1337–1836. Native cultivation at the 1337 start and
 later crop diffusion must be researched separately; modern cultivation alone

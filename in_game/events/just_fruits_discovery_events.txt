@@ -1005,3 +1005,131 @@ just_fruits_discovery.115 = {
 		ai_will_select = { value = 100 }
 	}
 }
+
+just_fruits_discovery.116 = {
+	type = country_event
+	title = just_fruits_discovery.116.title
+	desc = just_fruits_discovery.116.desc
+	outcome = neutral
+	fire_only_once = yes
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_cassava.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		OR = {
+			has_discovered_area = area:amazon_area
+			has_discovered_area = area:caly_area
+			has_discovered_area = area:guapore_area
+			has_discovered_area = area:kuskatan_area
+			has_discovered_area = area:mamore_area
+			has_discovered_area = area:mato_grosso_area
+			has_discovered_area = area:mearim_area
+			has_discovered_area = area:moqoit_area
+			has_discovered_area = area:paraguay_area
+			has_discovered_area = area:parana_area
+			has_discovered_area = area:parapitinga_area
+			has_discovered_area = area:pindorama_area
+			has_discovered_area = area:puuk_area
+			has_discovered_area = area:sinu_area
+			has_discovered_area = area:tocantins_area
+		}
+	}
+
+	option = {
+		name = just_fruits_discovery.116.a
+		capital = {
+			market = {
+				add_temporary_demand = {
+					type = demand:just_tubers_cassava_found
+					months = 36
+				}
+			}
+		}
+		ai_will_select = { value = 100 }
+	}
+}
+
+just_fruits_discovery.117 = {
+	type = country_event
+	title = just_fruits_discovery.117.title
+	desc = just_fruits_discovery.117.desc
+	outcome = neutral
+	fire_only_once = yes
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_sweetpotato.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		OR = {
+			has_discovered_area = area:boiaca_area
+			has_discovered_area = area:chactemal_area
+			has_discovered_area = area:chala_area
+			has_discovered_area = area:north_island_area
+			has_discovered_area = area:pindorama_area
+		}
+	}
+
+	option = {
+		name = just_fruits_discovery.117.a
+		capital = {
+			market = {
+				add_temporary_demand = {
+					type = demand:just_tubers_sweetpotato_found
+					months = 36
+				}
+			}
+		}
+		ai_will_select = { value = 100 }
+	}
+}
+
+just_fruits_discovery.118 = {
+	type = country_event
+	title = just_fruits_discovery.118.title
+	desc = just_fruits_discovery.118.desc
+	outcome = neutral
+	fire_only_once = yes
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_taro.dds"
+
+	trigger = {
+		hidden_trigger = {
+			at_war = no
+		}
+		OR = {
+			has_discovered_area = area:cameroon_highlands_area
+			has_discovered_area = area:celebes_area
+			has_discovered_area = area:east_african_island_area
+			has_discovered_area = area:east_kongo_area
+			has_discovered_area = area:east_lunda_area
+			has_discovered_area = area:fiji_area
+			has_discovered_area = area:gulf_of_guinea_area
+			has_discovered_area = area:hawaii_area
+			has_discovered_area = area:kanaky_area
+			has_discovered_area = area:kerema_area
+			has_discovered_area = area:milne_area
+			has_discovered_area = area:mindanao_area
+			has_discovered_area = area:momase_area
+			has_discovered_area = area:north_borneo_area
+			has_discovered_area = area:south_borneo_area
+			has_discovered_area = area:south_sumatra_area
+			has_discovered_area = area:vanuatu_area
+			has_discovered_area = area:wanin_area
+		}
+	}
+
+	option = {
+		name = just_fruits_discovery.118.a
+		capital = {
+			market = {
+				add_temporary_demand = {
+					type = demand:just_tubers_taro_found
+					months = 36
+				}
+			}
+		}
+		ai_will_select = { value = 100 }
+	}
+}

@@ -109,7 +109,7 @@ interface BuildInput {
   cheeseBaseline: CheeseBaseline;
   assignments: RgoAssignment[];
   postLobbyRgoOverrides: RgoAssignment[];
-  fruitDiscoveryAreas: Map<string, string[]>;
+  discoveryAreas: Map<string, string[]>;
   vanillaFruitBlock: string;
   vanillaPotatoBlock: string;
   lancasterEventOverride: string;
@@ -535,11 +535,11 @@ export function resolveMadagascarFruitGoods(
   return fruitGoods;
 }
 
-export function resolveFruitDiscoveryAreas(
+export function resolveGoodDiscoveryAreas(
   assignments: Array<{ locationId: string; good: string }>,
   mapDefinitions: string,
   knownLocationIds: ReadonlySet<string>,
-  fruitGoodIds: ReadonlySet<string>,
+  goodIds: ReadonlySet<string>,
 ): Map<string, string[]> {
   const normalized = mapDefinitions
     .replace(/^\uFEFF/, "")
@@ -610,16 +610,16 @@ export function resolveFruitDiscoveryAreas(
   }
 
   const areasByGood = new Map<string, Set<string>>(
-    [...fruitGoodIds].map((good) => [good, new Set<string>()]),
+    [...goodIds].map((good) => [good, new Set<string>()]),
   );
   for (const { locationId, good } of assignments) {
-    if (!fruitGoodIds.has(good)) {
+    if (!goodIds.has(good)) {
       continue;
     }
     const areas = areasByLocation.get(locationId);
     if (!areas || areas.size === 0) {
       throw new Error(
-        `Fruit assignment ${locationId}=${good} has no installed map area`,
+        `RGO assignment ${locationId}=${good} has no installed map area`,
       );
     }
     for (const area of areas) {
@@ -634,7 +634,7 @@ export function resolveFruitDiscoveryAreas(
   return new Map(
     [...areasByGood].map(([good, areas]) => {
       if (areas.size === 0) {
-        throw new Error(`Fruit good ${good} has no assigned discovery areas`);
+        throw new Error(`RGO good ${good} has no assigned discovery areas`);
       }
       return [good, [...areas].sort()];
     }),
@@ -1460,11 +1460,12 @@ async function loadBuildInput(
     vanillaLocationIds,
     fruitGoodIds,
   );
-  const fruitDiscoveryAreas = resolveFruitDiscoveryAreas(
-    assignments,
+  const discoveryGoodIds = new Set(goods.map((good) => good.id));
+  const discoveryAreas = resolveGoodDiscoveryAreas(
+    assignmentsWithTuberPreview,
     vanillaMapDefinitions,
     vanillaLocationIds,
-    fruitGoodIds,
+    discoveryGoodIds,
   );
   const vanillaLancasterEventFile = await readFile(
     path.join(gamePath, "in_game", "events", "DHE", "flavor_ENG.txt"),
@@ -1603,7 +1604,7 @@ async function loadBuildInput(
     cheeseBaseline,
     assignments: assignmentsWithTuberPreview,
     postLobbyRgoOverrides,
-    fruitDiscoveryAreas,
+    discoveryAreas,
     vanillaFruitBlock,
     vanillaPotatoBlock,
     lancasterEventOverride,
@@ -1664,7 +1665,7 @@ export function renderLegacyFruitEventDemandPatch(): string {
   ].join("\n\n").concat("\n");
 }
 
-export function renderFruitSpecialDemands(goods: PhaseOneGood[]): string {
+export function renderGoodsSpecialDemands(goods: PhaseOneGood[]): string {
   return `${goods
     .map(
       (good) => `${good.baseline === "potato" ? "just_tubers" : "just_fruits"}_${good.id}_found = {
@@ -1677,7 +1678,7 @@ export function renderFruitSpecialDemands(goods: PhaseOneGood[]): string {
     .join("\n\n")}\n`;
 }
 
-export function renderFruitDiscoveryOnActions(
+export function renderGoodDiscoveryOnActions(
   goods: PhaseOneGood[],
 ): string {
   const eventIds = goods
@@ -1692,12 +1693,12 @@ ${eventIds}
 `;
 }
 
-export function renderFruitDiscoveryEvents(
+export function renderGoodDiscoveryEvents(
   goods: PhaseOneGood[],
   discoveryAreas: ReadonlyMap<string, string[]>,
 ): string {
   if (goods.length === 0) {
-    throw new Error("Fruit discovery events require at least one good");
+    throw new Error("Discovery events require at least one good");
   }
   const events = goods.map((good, index) => {
     const areas = discoveryAreas.get(good.id);
@@ -1706,9 +1707,11 @@ export function renderFruitDiscoveryEvents(
       areas.length === 0 ||
       areas.some((area) => !/^[a-z0-9_]+$/.test(area))
     ) {
-      throw new Error(`Fruit good ${good.id} has invalid discovery areas`);
+      throw new Error(`RGO good ${good.id} has invalid discovery areas`);
     }
     const eventId = `just_fruits_discovery.${101 + index}`;
+    const demandPrefix =
+      good.baseline === "potato" ? "just_tubers" : "just_fruits";
     const discoveredAreas = areas
       .map((area) => `\t\t\thas_discovered_area = area:${area}`)
       .join("\n");
@@ -1734,7 +1737,7 @@ ${discoveredAreas}
 \t\tcapital = {
 \t\t\tmarket = {
 \t\t\t\tadd_temporary_demand = {
-\t\t\t\t\ttype = demand:just_fruits_${good.id}_found
+\t\t\t\t\ttype = demand:${demandPrefix}_${good.id}_found
 \t\t\t\t\tmonths = 36
 \t\t\t\t}
 \t\t\t}
@@ -1911,14 +1914,14 @@ function renderModifierLocalizationEntries(goods: PhaseOneGood[]): string[] {
   ]);
 }
 
-function renderFruitDiscoveryLocalizationEntries(
+function renderGoodDiscoveryLocalizationEntries(
   goods: PhaseOneGood[],
   goodsNames: ReadonlyMap<string, string>,
 ): string[] {
   return goods.flatMap((good, index) => {
     const goodsName = goodsNames.get(good.id);
     if (goodsName === undefined) {
-      throw new Error(`Missing localization name for fruit good ${good.id}`);
+      throw new Error(`Missing localization name for RGO good ${good.id}`);
     }
     const eventId = `just_fruits_discovery.${101 + index}`;
     return [
@@ -2041,20 +2044,15 @@ function generatedTextFiles(input: BuildInput): Map<string, string> {
     ],
     [
       "in_game/common/goods_demand/just_fruits_event_demands.txt",
-      `${renderLegacyFruitEventDemandPatch()}\n${renderFruitSpecialDemands(input.goods)}`,
+      `${renderLegacyFruitEventDemandPatch()}\n${renderGoodsSpecialDemands(input.goods)}`,
     ],
     [
       "in_game/common/on_action/just_fruits_discovery_on_actions.txt",
-      renderFruitDiscoveryOnActions(
-        input.goods.filter((good) => good.baseline === "cheese"),
-      ),
+      renderGoodDiscoveryOnActions(input.goods),
     ],
     [
       "in_game/events/just_fruits_discovery_events.txt",
-      renderFruitDiscoveryEvents(
-        input.goods.filter((good) => good.baseline === "cheese"),
-        input.fruitDiscoveryAreas,
-      ),
+      renderGoodDiscoveryEvents(input.goods, input.discoveryAreas),
     ],
     [
       "in_game/events/0000_just_fruits_lancaster.txt",
@@ -2151,10 +2149,7 @@ async function loadLocalizationFiles(
       `main_menu/localization/${language}/just_fruits_generated_l_${language}.yml`;
     const generatedLocalization = [
       `l_${language}:`,
-      ...renderFruitDiscoveryLocalizationEntries(
-        goods.filter((good) => good.baseline === "cheese"),
-        goodsNames,
-      ),
+      ...renderGoodDiscoveryLocalizationEntries(goods, goodsNames),
       ...renderModifierLocalizationEntries(goods),
       "",
     ].join("\n");

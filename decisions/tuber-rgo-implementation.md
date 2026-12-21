@@ -26,5 +26,6 @@ Potato. The 98 locations reviewed to retain Legumes are unchanged. The 38
 blank candidates added for Bengal, Indochina, and South China and the ten
 earlier provisional handoffs are not assignments. The Potato-derived
 location-potential rule remains a production rule, not approval of any
-additional location. Age-specific demand curves and discovery-event triggers
-remain deferred.
+additional location. Discovery-demand events now cover the three tubers,
+following the same area-discovery and temporary capital-market demand pattern
+as the fruit goods. Age-specific tuber demand curves remain deferred.

@@ -19,12 +19,12 @@ import {
   renderNileDeltaModifierEffects,
   renderOnActions,
   renderPopDemand,
-  renderFruitSpecialDemands,
-  renderFruitDiscoveryEvents,
-  renderFruitDiscoveryOnActions,
+  renderGoodsSpecialDemands,
+  renderGoodDiscoveryEvents,
+  renderGoodDiscoveryOnActions,
   includeTuberHandoffPreview,
   resolveMadagascarFruitGoods,
-  resolveFruitDiscoveryAreas,
+  resolveGoodDiscoveryAreas,
   resolveEffectiveRgoLocations,
   resolvePostLobbyRgoOverrides,
 } from "../scripts/build-mod.js";
@@ -368,9 +368,9 @@ test("vanilla event special demands no longer request generic Fruit", () => {
   );
 });
 
-test("fruit event special demands match the Just Goods demand-block layout", async () => {
+test("fruit and tuber special demands match the Just Goods demand-block layout", async () => {
   const goods = await loadGoods();
-  const rendered = renderFruitSpecialDemands(goods);
+  const rendered = renderGoodsSpecialDemands(goods);
 
   assert.equal(
     [...rendered.matchAll(/^just_(?:fruits|tubers)_[a-z0-9_]+_found = \{$/gm)].length,
@@ -388,7 +388,7 @@ test("fruit event special demands match the Just Goods demand-block layout", asy
   }
 });
 
-test("fruit discovery areas follow assigned locations in installed-style map definitions", () => {
+test("fruit and tuber discovery areas follow assigned locations in installed-style map definitions", () => {
   const definitions = `test_region = {
 \tnorthern_area = {
 \t\tnorthern_province = { citrus_location citrus_neighbor }
@@ -396,15 +396,24 @@ test("fruit discovery areas follow assigned locations in installed-style map def
 \tcentral_plateau = {
 \t\tcentral_province = { banana_location }
 \t}
+\tsouthern_area = {
+\t\tsouthern_province = { taro_location }
+\t}
 }`;
-  const areas = resolveFruitDiscoveryAreas(
+  const areas = resolveGoodDiscoveryAreas(
     [
       { locationId: "citrus_location", good: "citrus_orchard" },
       { locationId: "banana_location", good: "banana" },
+      { locationId: "taro_location", good: "taro" },
     ],
     definitions,
-    new Set(["citrus_location", "citrus_neighbor", "banana_location"]),
-    new Set(["citrus_orchard", "banana"]),
+    new Set([
+      "citrus_location",
+      "citrus_neighbor",
+      "banana_location",
+      "taro_location",
+    ]),
+    new Set(["citrus_orchard", "banana", "taro"]),
   );
 
   assert.deepEqual(
@@ -412,19 +421,18 @@ test("fruit discovery areas follow assigned locations in installed-style map def
     [
       ["citrus_orchard", ["northern_area"]],
       ["banana", ["central_plateau"]],
+      ["taro", ["southern_area"]],
     ],
   );
 });
 
-test("fruit discovery events apply each one-time demand from its assigned area", async () => {
-  const goods = (await loadGoods()).filter(
-    (good) => good.baseline === "cheese",
-  );
+test("fruit and tuber discovery events apply each one-time demand from its assigned area", async () => {
+  const goods = await loadGoods();
   const areas = new Map(
     goods.map((good) => [good.id, [`${good.id}_area`]]),
   );
-  const events = renderFruitDiscoveryEvents(goods, areas);
-  const onActions = renderFruitDiscoveryOnActions(goods);
+  const events = renderGoodDiscoveryEvents(goods, areas);
+  const onActions = renderGoodDiscoveryOnActions(goods);
 
   assert.equal(
     [...events.matchAll(/^just_fruits_discovery\.\d+ = \{$/gm)].length,
@@ -434,9 +442,13 @@ test("fruit discovery events apply each one-time demand from its assigned area",
   assert.equal([...onActions.matchAll(/= just_fruits_discovery\.\d+/g)].length, goods.length);
   for (const [index, good] of goods.entries()) {
     const eventId = `just_fruits_discovery.${101 + index}`;
+    const demandPrefix =
+      good.baseline === "potato" ? "just_tubers" : "just_fruits";
     assert.ok(events.includes(`${eventId} = {`));
     assert.ok(events.includes(`has_discovered_area = area:${good.id}_area`));
-    assert.ok(events.includes(`type = demand:just_fruits_${good.id}_found`));
+    assert.ok(
+      events.includes(`type = demand:${demandPrefix}_${good.id}_found`),
+    );
     assert.ok(events.includes("months = 36"));
     assert.ok(onActions.includes(`10 = ${eventId}`));
   }
