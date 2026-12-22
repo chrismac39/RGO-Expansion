@@ -35,6 +35,10 @@ The adapter runs typecheck, tests, build, and package validation before
 preparing. Inspect the staged metadata, thumbnail, Workshop description, and
 versioned change notes. Confirm required items, attribution, redistribution
 permissions, and the intended private Workshop target before publishing.
+The project's vanilla-content permission and its scope for Workshop
+redistribution are recorded in the
+[Phase 1 release decisions](../decisions/phase-one-release.md); third-party
+assets require separate permission and attribution.
 
 CMT reads `workshop/change-notes/<metadata-version>.bbcode`, strips the
 optional `[b]RGO Expansion <version>[/b]` source heading, and stages the body

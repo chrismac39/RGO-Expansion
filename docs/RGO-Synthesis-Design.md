@@ -18,6 +18,21 @@ country-selection screen, then switches to Citrus after the campaign starts.
 A fresh-campaign playtest of the new tuber placements remains required before
 publishing. Broader economic balancing remains outside Phase 1.
 
+## Vanilla-content modding permission
+
+The project maintainer reports that PDX Tinto permits using, altering, and
+modifying vanilla EU5 files and images for modding purposes, including
+redistribution of modified or derived content as part of EU5 mods on the
+Steam Workshop. The quoted permission, its Discord provenance, and the
+maintainer's redistribution-scope confirmation are recorded in the
+[Phase 1 release decisions](../decisions/phase-one-release.md). This scope
+does not extend to third-party mod assets or uses outside EU5 modding.
+
+Permission does not change repository handling: installed vanilla files remain
+read-only. Implement changes as maintained mod patches or overrides, and
+reference vanilla assets through supported game mechanisms rather than editing
+the game installation or copying vanilla files into this repository.
+
 ## Release phases
 
 The mod is organized in two phases:

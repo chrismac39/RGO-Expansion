@@ -7,6 +7,16 @@ directories contain the base goods icons and their modifier variants;
 Tuber icons are `cassava`, `sweetpotato`, and `taro`; their PNG sources and
 game-ready DDS files are checked into the same directories as the fruit art.
 
+## Vanilla game artwork
+
+For EU5 modding, PDX Tinto's permission covers using, altering, modifying, and
+redistributing vanilla game files and images as part of mods, including
+Workshop releases. The exact quote and scope confirmation are recorded in the
+[Phase 1 release decisions](../decisions/phase-one-release.md). This does not
+grant rights to third-party artwork. Keep the installed game files read-only;
+reference vanilla icons through supported game mechanisms rather than copying
+their files into this repository.
+
 The compositor, vanilla-icon importer, and DDS converter are maintained in
 the sibling [EU5 Image Tools](https://github.com/chrismac39/eu5-image-tools)
 repository. From that repository, set `$modRoot` to this checkout and use:
